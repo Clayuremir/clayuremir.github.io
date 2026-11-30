@@ -141,7 +141,7 @@ export function ConsultationForm() {
 
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" size="lg" disabled={isSubmitting}>
-          {isSubmitting ? "Checking…" : "Continue in your email app"}
+          {isSubmitting ? "Checking…" : "Book my consultation"}
         </Button>
         <p className="text-[12.5px] leading-relaxed text-stone">Free, 30 minutes, no obligation.</p>
       </div>
