@@ -6,7 +6,7 @@ import { ScrollRoomStory } from "./ScrollRoomStory";
  */
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-title" className="bg-linen">
+    <section aria-labelledby="how-title" className="overflow-x-clip bg-charcoal text-ivory">
       <ScrollRoomStory />
     </section>
   );

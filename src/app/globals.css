@@ -560,6 +560,19 @@
     box-shadow: inset 0 2px 4px rgb(29 25 21 / 0.06);
   }
 
+  /* The scroll story's room card turns in 3D with the story (--story, 0…1, set on the
+     section by ScrollRoomStory): it starts swung away and set back, rises to face the
+     viewer, then keeps turning slowly as the evening comes on. */
+  .story-stage {
+    transform-style: preserve-3d;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .story-stage {
+      transform: perspective(1600px) rotateY(calc(-16deg + var(--story, 0.5) * 22deg)) rotateX(calc(8deg - var(--story, 0.5) * 8deg))
+        translateZ(calc(min(var(--story, 0.5) * 4, 1) * 70px - 70px));
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .float {
       animation: float 7s ease-in-out infinite;

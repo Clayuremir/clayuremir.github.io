@@ -19,7 +19,7 @@ A premium interior design platform: explore rooms in real-time 3D, customise fur
 | 5 | Undo/redo, autosave + restore, design files | ✅ Done |
 | 6 | Quotation requests, consultation form (accounts, cloud saving and share links were built with Supabase, then removed on request — see the Phase 6 note in the docs) | ✅ Done |
 | 7 | Furniture catalogue + 3D product pages, room templates, rooms, projects, about | ✅ Done |
-| 8 | Performance, accessibility, SEO, cross-device QA, deploy setup | ✅ Done (live on GitHub Pages; Netlify-ready too) |
+| 8 | Performance, accessibility, SEO, cross-device QA, deploy setup | ✅ Done (live on GitHub Pages) |
 
 ### The site
 
@@ -101,14 +101,6 @@ The static build differs from the normal one only where a static host needs it (
 - `robots.txt`, `sitemap.xml` and the `/dev` render rigs (`page.dev.tsx`) are left out.
 
 Repository setting, once: **Settings → Pages → Build and deployment → Deploy from a branch → `gh-pages` / root**.
-
-## Deploying to Netlify
-
-The repo is deploy-ready: `netlify.toml` sets the build (`npm run build`, Node 22) and Netlify's Next.js adapter handles server rendering, Cache Components and `next/image` automatically.
-
-1. Push the project to a GitHub repository.
-2. Netlify → **Add new site → Import an existing project** → pick the repository. The build settings come from `netlify.toml`.
-3. Nothing else to configure. Only for a custom domain, set `NEXT_PUBLIC_SITE_URL` (Site configuration → Environment variables); otherwise Netlify's site URL is used for metadata, the sitemap and structured data.
 
 Fonts are self-hosted (`src/app/fonts`, SIL Open Font License), so the build never fetches from Google Fonts.
 
