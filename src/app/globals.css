@@ -111,12 +111,14 @@
       transform: translateY(0);
     }
   }
+  /* Page-load text stays a plain 2D move: with a 3D transform, Chrome only counts the text as
+     painted much later, and it is usually the page's largest paint (LCP 2 s → 7 s in testing). */
   @keyframes settle {
     from {
-      transform: perspective(900px) translateY(16px) rotateX(24deg);
+      transform: translateY(16px);
     }
     to {
-      transform: perspective(900px) translateY(0) rotateX(0);
+      transform: translateY(0);
     }
   }
   /* Dialogs swing up into place. */

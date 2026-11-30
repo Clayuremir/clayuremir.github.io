@@ -41,8 +41,33 @@ const FOV = 30;
  * something moves: scrolling, the cursor, or those animations.
  */
 export default function ShelfCanvas({ tier }: { tier: "low" | "high" }) {
-  const [ids, setIds] = useState(() => [...shelf.views.keys()]);
-  useEffect(() => shelf.subscribe(() => setIds([...shelf.views.keys()])), []);
+  // Models are built one at a time (one every 80 ms), in the order cards came into
+  // range, so building a grid of them never blocks the page in one long task.
+  const [ids, setIds] = useState<number[]>([]);
+  const built = useRef<number[]>([]);
+  useEffect(() => {
+    let timer = 0;
+    const pump = () => {
+      timer = 0;
+      const kept = built.current.filter((id) => shelf.views.has(id));
+      const pending = [...shelf.views.keys()].filter((id) => !kept.includes(id));
+      const next = pending.length > 0 ? [...kept, pending[0]] : kept;
+      if (next.length !== built.current.length || next.some((id, i) => id !== built.current[i])) {
+        built.current = next;
+        setIds(next);
+      }
+      if (pending.length > 1) timer = window.setTimeout(pump, 80);
+    };
+    const schedule = () => {
+      if (!timer) timer = window.setTimeout(pump, 0);
+    };
+    schedule();
+    const unsubscribe = shelf.subscribe(schedule);
+    return () => {
+      unsubscribe();
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   return (
     <Canvas
