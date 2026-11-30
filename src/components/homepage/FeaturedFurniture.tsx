@@ -33,7 +33,11 @@ export function FeaturedFurniture() {
         }
       >
         {featuredFurniture.map((item) => (
-          <article key={item.id} className="group w-[78vw] max-w-[340px] shrink-0 snap-start sm:w-[320px]">
+          // Whole cards fill the row: 1 per view on phones, 2 on tablets, 3 on laptops, 4 on wide screens (gap-6 = 1.5rem).
+          <article
+            key={item.id}
+            className="group shrink-0 grow-0 basis-full snap-start sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)] xl:basis-[calc((100%-4.5rem)/4)]"
+          >
             <Link href={productHref(item.id)} className="relative block overflow-hidden rounded-card bg-sand" aria-label={item.name}>
               <div className="relative aspect-[4/5]">
                 {item.image && (
@@ -41,7 +45,7 @@ export function FeaturedFurniture() {
                     src={item.image}
                     alt={item.name}
                     fill
-                    sizes="(min-width: 640px) 320px, 78vw"
+                    sizes="(min-width: 1280px) 320px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-[1400ms] ease-luxe group-hover:scale-[1.045]"
                   />
                 )}

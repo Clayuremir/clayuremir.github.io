@@ -14,7 +14,9 @@ interface CarouselProps {
 
 /**
  * Native horizontal scroller (touch/trackpad friendly, snap points) with
- * previous/next buttons. The track starts aligned to the page container.
+ * previous/next buttons. The track sits inside the page container, so it is
+ * centred like the heading above it; the items size themselves so that whole
+ * cards fill the width (see FeaturedFurniture).
  */
 export function Carousel({ label, children, footer, className }: CarouselProps) {
   const track = useRef<HTMLDivElement>(null);
@@ -49,15 +51,11 @@ export function Carousel({ label, children, footer, className }: CarouselProps) 
 
   return (
     <div className={className}>
-      <div
-        ref={track}
-        role="region"
-        aria-label={label}
-        tabIndex={0}
-        className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-2 [scroll-padding-inline:1.25rem] md:px-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))] md:[scroll-padding-inline:max(2.5rem,calc((100vw-1400px)/2+2.5rem))]"
-      >
-        {children}
-      </div>
+      <Container>
+        <div ref={track} role="region" aria-label={label} tabIndex={0} className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2">
+          {children}
+        </div>
+      </Container>
       <Container className="mt-10 flex items-center justify-between gap-6">
         <div>{footer}</div>
         <div className="flex items-center gap-2">
