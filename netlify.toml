@@ -1,0 +1,25 @@
+# Netlify builds Next.js with its OpenNext-based adapter automatically (server
+# functions, image CDN for next/image, Cache Components). Nothing else to configure.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Optional, in Site configuration → Environment variables:
+#   NEXT_PUBLIC_SITE_URL — only for a custom domain (Netlify's URL is used otherwise)
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    # Not content-hashed (renders can be regenerated under the same name), so a week, not forever.
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

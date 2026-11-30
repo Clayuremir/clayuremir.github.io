@@ -1,0 +1,79 @@
+import Image from "next/image";
+import Link from "next/link";
+import { featuredFurniture } from "@/lib/data/furniture";
+import { categoryLabel, productHref } from "@/lib/data/catalog";
+import { formatPrice } from "@/lib/utils/format";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Carousel } from "./Carousel";
+
+
+export function FeaturedFurniture() {
+  return (
+    <section aria-labelledby="collection-title" className="overflow-hidden bg-ivory py-24 md:py-36">
+      <Container>
+        <Reveal>
+          <SectionHeading
+            eyebrow="The collection"
+            title={<span id="collection-title">Pieces made to live with.</span>}
+            description="Every piece in the studio is a real product with real dimensions, real finishes and a real price."
+          />
+        </Reveal>
+      </Container>
+
+      <Carousel
+        label="Featured furniture"
+        className="mt-14 md:mt-16"
+        footer={
+          <Button href="/furniture" variant="ghost" arrow>
+            Browse all furniture
+          </Button>
+        }
+      >
+        {featuredFurniture.map((item) => (
+          <article key={item.id} className="group w-[78vw] max-w-[340px] shrink-0 snap-start sm:w-[320px]">
+            <Link href={productHref(item.id)} className="relative block overflow-hidden rounded-card bg-sand" aria-label={item.name}>
+              <div className="relative aspect-[4/5]">
+                {item.image && (
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="(min-width: 640px) 320px, 78vw"
+                    className="object-cover transition-transform duration-[1400ms] ease-luxe group-hover:scale-[1.045]"
+                  />
+                )}
+              </div>
+              <span className="eyebrow absolute left-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-[10px] text-ink backdrop-blur-sm">
+                {categoryLabel(item.category)}
+              </span>
+            </Link>
+            <div className="mt-5 flex items-start justify-between gap-4">
+              <div>
+                <p className="eyebrow text-stone">{item.collection} collection</p>
+                <h3 className="mt-2 font-display text-[26px] leading-none text-ink">{item.name}</h3>
+              </div>
+              <p className="pt-5 text-[15px] font-semibold tabular-nums text-ink">{formatPrice(item.price)}</p>
+            </div>
+            <p className="mt-2 text-sm text-stone">{item.materials[0]}</p>
+            <div className="mt-4 flex items-center gap-1.5">
+              {item.colors.map((color) => (
+                <span
+                  key={color.name}
+                  title={color.name}
+                  className="size-3.5 rounded-full ring-1 ring-ink/10"
+                  style={{ backgroundColor: color.hex }}
+                />
+              ))}
+              <span className="ml-2 text-xs text-stone">
+                {item.colors.length} {item.colors.length === 1 ? "finish" : "finishes"}
+              </span>
+            </div>
+          </article>
+        ))}
+      </Carousel>
+    </section>
+  );
+}
