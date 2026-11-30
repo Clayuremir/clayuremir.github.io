@@ -92,7 +92,7 @@ export function HeroControls({ swatches, fabric, onFabric, mode, onMode, layout,
   }
 
   return (
-    <div className={cn("w-[300px] rounded-card border border-white/60 bg-ivory/80 p-5 shadow-soft backdrop-blur-xl", className)}>
+    <div className={cn("glass w-[300px] rounded-card border border-white/60 p-5", className)}>
       <div className="flex items-center justify-between">
         <p className="eyebrow text-stone">Live preview</p>
         <span className="flex items-center gap-2 text-caption font-medium text-stone">

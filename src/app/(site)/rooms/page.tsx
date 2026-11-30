@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Reveal } from "@/components/ui/Reveal";
+import { Tilt } from "@/components/ui/Tilt";
 
 export const metadata: Metadata = {
   title: "Explore Rooms",
@@ -58,24 +59,33 @@ export default function RoomsPage() {
           >
             <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
               <Reveal className="lg:col-span-5">
-                <p className="eyebrow text-oak">
+                <p data-depth="12" className="eyebrow text-oak">
                   {String(index + 1).padStart(2, "0")} · {room.tagline}
                 </p>
-                <h2 id={`${room.id}-title`} className="mt-4 font-display text-display-lg text-ink">
+                <h2 id={`${room.id}-title`} data-depth="6" className="mt-4 font-display text-display-lg text-ink">
                   {room.name}
                 </h2>
                 <p className="mt-5 max-w-md text-lead leading-relaxed text-stone">{room.description}</p>
-                <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-card bg-sand">
-                  <Image src={room.image} alt={`A ${room.name.toLowerCase()} for inspiration`} fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
-                </div>
+                <Tilt className="mt-8">
+                  <div className="tilt-frame relative aspect-[4/3] overflow-hidden rounded-card bg-sand">
+                    <Image
+                      src={room.image}
+                      alt={`A ${room.name.toLowerCase()} for inspiration`}
+                      fill
+                      sizes="(min-width: 1024px) 38vw, 100vw"
+                      className="tilt-media object-cover"
+                    />
+                    <span aria-hidden className="glare" />
+                  </div>
+                </Tilt>
                 <dl className="mt-6 grid grid-cols-2 gap-3">
-                  <div className="rounded-card border border-line px-4 py-3">
+                  <div className="raised rounded-card px-4 py-3">
                     <dt className="text-caption text-stone">Typical full-room budget</dt>
                     <dd className="mt-1 text-body font-semibold tabular-nums text-ink">
                       {formatPrice(room.typicalBudget[0])}–{formatPrice(room.typicalBudget[1])}
                     </dd>
                   </div>
-                  <div className="rounded-card border border-line px-4 py-3">
+                  <div className="raised rounded-card px-4 py-3">
                     <dt className="text-caption text-stone">Pieces that suit it</dt>
                     <dd className="mt-1 text-body font-semibold tabular-nums text-ink">{pieces} in the collection</dd>
                   </div>
@@ -100,31 +110,42 @@ export default function RoomsPage() {
                     const { room: size } = template.design;
                     return (
                       <li key={template.id}>
-                        <Link href={`/studio?template=${template.id}`} className="group block">
-                          <span className="relative block aspect-[3/2] overflow-hidden rounded-card bg-sand">
-                            <Image
-                              src={templateImage(template.id)}
-                              alt={`${template.name}: ${template.summary}`}
-                              fill
-                              sizes="(min-width: 1024px) 54vw, 100vw"
-                              className="object-cover transition-transform duration-[1400ms] ease-luxe group-hover:scale-[1.03]"
-                            />
-                            <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-ui font-semibold text-ivory shadow-soft transition-colors group-hover:bg-walnut">
-                              Customize in 3D
-                              <ArrowUpRight aria-hidden strokeWidth={1.6} className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        <Tilt max={4}>
+                          <Link href={`/studio?template=${template.id}`} className="preserve-3d group block">
+                            <span className="tilt-frame relative block aspect-[3/2] overflow-hidden rounded-card bg-sand">
+                              <Image
+                                src={templateImage(template.id)}
+                                alt={`${template.name}: ${template.summary}`}
+                                fill
+                                sizes="(min-width: 1024px) 54vw, 100vw"
+                                className="tilt-media object-cover"
+                              />
+                              <span aria-hidden className="glare" />
+                              <span
+                                data-variant="primary"
+                                className="btn-3d absolute bottom-4 right-4 z-[3] flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-ui font-semibold text-ivory group-hover:bg-walnut"
+                              >
+                                Customize in 3D
+                                <ArrowUpRight
+                                  aria-hidden
+                                  strokeWidth={1.6}
+                                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                />
+                              </span>
                             </span>
-                          </span>
-                          <span className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                            <span className="font-display text-title-lg leading-tight text-ink">{template.name}</span>
-                            <span className="text-body-sm tabular-nums text-stone">
-                              Estimate <span className="font-semibold text-ink">{formatPrice(budget.total)}</span>
+                            <span className="lift mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                              <span className="font-display text-title-lg leading-tight text-ink">{template.name}</span>
+                              <span className="text-body-sm tabular-nums text-stone">
+                                Estimate <span className="font-semibold text-ink">{formatPrice(budget.total)}</span>
+                              </span>
                             </span>
-                          </span>
-                          <span className="mt-2 block max-w-xl text-body leading-relaxed text-stone">{template.summary}</span>
-                          <span className="mt-3 block text-note tabular-nums text-stone">
-                            {size.width.toFixed(1)} × {size.depth.toFixed(1)} m · {roomArea(size).toFixed(1)} m² · {budget.furniture.pieces} pieces
-                          </span>
-                        </Link>
+                            <span className="mt-2 block max-w-xl text-body leading-relaxed text-stone">{template.summary}</span>
+                            <span className="mt-3 block text-note tabular-nums text-stone">
+                              {size.width.toFixed(1)} × {size.depth.toFixed(1)} m · {roomArea(size).toFixed(1)} m² ·{" "}
+                              {budget.furniture.pieces} pieces
+                            </span>
+                          </Link>
+                        </Tilt>
                       </li>
                     );
                   })}

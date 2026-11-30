@@ -60,7 +60,8 @@ export function CompareSlider({ before, after }: { before: Img; after: Img }) {
   const sizes = "(min-width: 1024px) 66vw, 100vw";
 
   return (
-    <div ref={root} className="relative aspect-[4/3] select-none overflow-hidden rounded-card bg-sand shadow-lift">
+    // Folds up out of depth as it scrolls into view (scroll-driven, CSS only); no tilt, since it is dragged.
+    <div ref={root} className="depth-in relative aspect-[4/3] select-none overflow-hidden rounded-card bg-sand shadow-lift">
       <Image src={after.src} alt={after.alt} fill sizes={sizes} className="object-cover" />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
         <Image src={before.src} alt={before.alt} fill sizes={sizes} className="object-cover" />

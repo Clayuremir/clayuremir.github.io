@@ -47,7 +47,7 @@ export function StudioTransformations() {
         />
       </div>
       <div className="lg:col-span-4 lg:pt-14">
-        <p className="eyebrow text-oat">{ROOM_LABELS[active.room]}</p>
+        <p data-depth="12" className="eyebrow text-oat">{ROOM_LABELS[active.room]}</p>
         <h3 className="mt-3 font-display text-4xl leading-tight">{active.name}</h3>
         <p className="mt-3 text-body leading-relaxed text-ivory/70">{active.summary}</p>
         <ul className="mt-6 divide-y divide-ivory/10 border-y border-ivory/10 text-body-sm">

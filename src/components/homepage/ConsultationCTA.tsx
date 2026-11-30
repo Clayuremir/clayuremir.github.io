@@ -3,6 +3,7 @@ import { CalendarCheck, MapPin, NotebookPen } from "lucide-react";
 import { unsplash } from "@/lib/utils/images";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { Tilt } from "@/components/ui/Tilt";
 import { HomeConsultationForm } from "./HomeConsultationForm";
 
 const details = [
@@ -31,7 +32,9 @@ export function ConsultationCTA() {
           <ul className="mt-8 space-y-3">
             {details.map(({ Icon, text }) => (
               <li key={text} className="flex items-center gap-3 text-body text-ivory/85">
-                <Icon aria-hidden strokeWidth={1.4} className="size-[18px] text-oat" />
+                <span aria-hidden className="icon-tile icon-tile-dark size-9 shrink-0">
+                  <Icon strokeWidth={1.4} className="size-[18px] text-oat" />
+                </span>
                 {text}
               </li>
             ))}
@@ -41,18 +44,21 @@ export function ConsultationCTA() {
               Or start designing in 3D
             </Button>
           </div>
-          <div className="relative mt-12 hidden min-h-[260px] flex-1 overflow-hidden rounded-card lg:block">
-            <Image
-              src={unsplash("1618221639244-c1a8502c0eb9")}
-              alt="A calm living room with a bay window, linen sofa and natural textures"
-              fill
-              sizes="(min-width: 1320px) 520px, 40vw"
-              className="object-cover"
-            />
-          </div>
+          <Tilt className="mt-12 hidden flex-1 lg:flex lg:flex-col">
+            <div className="tilt-frame relative min-h-[260px] flex-1 overflow-hidden rounded-card">
+              <Image
+                src={unsplash("1618221639244-c1a8502c0eb9")}
+                alt="A calm living room with a bay window, linen sofa and natural textures"
+                fill
+                sizes="(min-width: 1320px) 520px, 40vw"
+                className="tilt-media object-cover"
+              />
+              <span aria-hidden className="glare" />
+            </div>
+          </Tilt>
         </div>
 
-        <div className="m-1.5 rounded-field bg-ivory p-5 text-ink sm:m-2 sm:p-10 lg:m-3 lg:p-12">
+        <div className="m-1.5 rounded-field bg-ivory p-5 text-ink shadow-lift [box-shadow:inset_0_1px_0_#fff,var(--shadow-lift)] sm:m-2 sm:p-10 lg:m-3 lg:p-12">
           <h3 className="font-display text-display-sm text-ink">Book a free consultation</h3>
           <p className="mt-2 mb-8 text-body-sm text-stone">All fields are required unless marked optional.</p>
           <HomeConsultationForm />

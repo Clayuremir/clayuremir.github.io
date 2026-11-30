@@ -7,13 +7,13 @@ type Variant = "primary" | "secondary" | "ghost" | "light" | "outline-light";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "group/button relative inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold tracking-[0.01em] transition-[background-color,color,border-color,box-shadow] duration-300 ease-luxe disabled:pointer-events-none disabled:opacity-50";
+  "group/button relative inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold tracking-[0.01em] disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-ivory hover:bg-walnut",
-  secondary: "border border-ink/15 bg-transparent text-ink hover:border-ink/60",
-  ghost: "text-ink",
-  light: "bg-ivory text-ink hover:bg-sand",
+  secondary: "border border-ink/15 bg-ivory text-ink hover:border-ink/40",
+  ghost: "text-ink transition-colors duration-300 ease-luxe",
+  light: "bg-ivory text-ink hover:bg-linen",
   "outline-light": "border border-ivory/25 text-ivory hover:border-ivory/70",
 };
 
@@ -39,9 +39,15 @@ export type ButtonProps =
   | (CommonProps & LinkProps & { href: string })
   | (CommonProps & NativeButtonProps & { href?: undefined });
 
-/** Pill button that renders a Next.js link when given `href`, otherwise a <button>. */
+/**
+ * Pill button that renders a Next.js link when given `href`, otherwise a
+ * <button>. Every variant except ghost (a text link) is a physical key with
+ * an edge underneath: it lifts on hover and presses down on click (`.btn-3d`).
+ */
 export function Button({ variant = "primary", size = "md", arrow, className, children, ...rest }: ButtonProps) {
-  const classes = cn(base, variants[variant], sizes[size], variant === "ghost" && "h-auto px-0", className);
+  const physical = variant !== "ghost";
+  const classes = cn(base, physical && "btn-3d", variants[variant], sizes[size], variant === "ghost" && "h-auto px-0", className);
+  const depth = physical ? { "data-variant": variant } : {};
 
   const inner = (
     <>
@@ -59,7 +65,7 @@ export function Button({ variant = "primary", size = "md", arrow, className, chi
   if (typeof rest.href === "string") {
     const { href, ...linkRest } = rest as LinkProps & { href: string };
     return (
-      <Link href={href} className={classes} {...linkRest}>
+      <Link href={href} className={classes} {...depth} {...linkRest}>
         {inner}
       </Link>
     );
@@ -67,7 +73,7 @@ export function Button({ variant = "primary", size = "md", arrow, className, chi
 
   const { type = "button", ...buttonRest } = rest as NativeButtonProps;
   return (
-    <button type={type} className={classes} {...buttonRest}>
+    <button type={type} className={classes} {...depth} {...buttonRest}>
       {inner}
     </button>
   );

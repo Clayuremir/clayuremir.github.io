@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils/cn";
  */
 
 const control =
-  "w-full rounded-field border bg-ivory px-3.5 text-body-sm text-ink outline-none transition-colors placeholder:text-stone/70 focus:border-ink";
+  "recessed w-full rounded-field border bg-ivory px-3.5 text-body-sm text-ink outline-none transition-colors placeholder:text-stone/70 focus:border-ink";
 
 interface FieldShellProps {
   id: string;

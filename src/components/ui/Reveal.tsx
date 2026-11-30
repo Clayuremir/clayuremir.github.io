@@ -22,11 +22,17 @@ interface RevealProps {
 /** Where the reveal triggers: when the element's top passes 86% of the viewport height. */
 const TRIGGER = 0.86;
 
+/** How far back (px) and how tipped (deg) content starts before it rises into place. */
+const DEPTH = 140;
+const TIP = 11;
+
 /**
- * Fades and lifts content into place (GSAP) as it scrolls into view.
- * Content already on screen when the page loads is left alone — no hide-and-
- * replay flash — and nothing is hidden without JS or for reduced-motion users.
- * GSAP itself loads lazily, on the first scroll (or when a reveal comes into view).
+ * Brings content into place in 3D (GSAP) as it scrolls into view: it starts
+ * set back and tipped away, then rotates up toward the viewer — staggered for
+ * groups. Content already on screen when the page loads is left alone — no
+ * hide-and-replay flash — and nothing is hidden without JS or for
+ * reduced-motion users. GSAP itself loads lazily, on the first scroll (or
+ * when a reveal comes into view).
  */
 export function Reveal({ children, className, as: Tag = "div", delay = 0, stagger, y = 28 }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
@@ -41,7 +47,8 @@ export function Reveal({ children, className, as: Tag = "div", delay = 0, stagge
     for (const target of targets) {
       target.style.opacity = "0";
       target.style.visibility = "hidden";
-      target.style.transform = `translateY(${y}px)`;
+      target.style.transformOrigin = "50% 100%";
+      target.style.transform = `perspective(1200px) translate3d(0, ${y}px, -${DEPTH}px) rotateX(${TIP}deg)`;
     }
 
     let cancelled = false;
@@ -54,7 +61,19 @@ export function Reveal({ children, className, as: Tag = "div", delay = 0, stagge
           .then(({ gsap }) => {
             if (cancelled) return;
             const ctx = gsap.context(() => {
-              gsap.to(targets, { autoAlpha: 1, y: 0, duration: 1.1, delay, stagger: stagger ?? 0, ease: "expo.out", clearProps: "transform" });
+              // Hand the starting pose to GSAP as separate values, then rise into place.
+              gsap.set(targets, { transformPerspective: 1200, transformOrigin: "50% 100%", y, z: -DEPTH, rotationX: TIP });
+              gsap.to(targets, {
+                autoAlpha: 1,
+                y: 0,
+                z: 0,
+                rotationX: 0,
+                duration: 1.2,
+                delay,
+                stagger: stagger ?? 0,
+                ease: "expo.out",
+                clearProps: "transform,transformOrigin",
+              });
             });
             revert = () => ctx.revert();
           })
@@ -75,6 +94,7 @@ export function Reveal({ children, className, as: Tag = "div", delay = 0, stagge
         target.style.removeProperty("opacity");
         target.style.removeProperty("visibility");
         target.style.removeProperty("transform");
+        target.style.removeProperty("transform-origin");
       }
     };
   }, [delay, stagger, y]);

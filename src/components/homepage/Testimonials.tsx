@@ -98,7 +98,12 @@ export function Testimonials() {
         </div>
 
         <div className="lg:col-span-7 lg:col-start-6">
-          <span aria-hidden className="block font-display text-ornament leading-[0.6] text-oak/40">
+          {/* The quote mark as a raised ornament that floats and sits deeper in the parallax. */}
+          <span
+            aria-hidden
+            data-depth="-22"
+            className="float block font-display text-ornament leading-[0.6] text-oak/40 [text-shadow:0_1px_0_rgb(255_255_255/0.9),0_18px_30px_rgb(29_25_21/0.14)]"
+          >
             &ldquo;
           </span>
           <div aria-live="polite" className="relative mt-2 min-h-[300px] sm:min-h-[260px] md:min-h-[240px]">

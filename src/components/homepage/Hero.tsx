@@ -31,11 +31,11 @@ export function Hero() {
 
       <Container className="pointer-events-none relative z-10 flex h-full flex-col justify-between pb-[calc(env(safe-area-inset-bottom)+1.75rem)] pt-24 md:justify-center md:pb-0 md:pt-20">
         <div>
-          <p className="eyebrow mb-5 flex animate-settle items-center gap-3 text-walnut md:mb-7">
+          <p data-depth="14" className="eyebrow mb-5 flex animate-settle items-center gap-3 text-walnut md:mb-7">
             <span aria-hidden className="h-px w-8 bg-current opacity-60" />
             Interior design, in real time
           </p>
-          <h1 id="hero-title" className="font-display text-[3.25rem] leading-[0.94] tracking-[-0.02em] text-ink sm:text-display-xl">
+          <h1 id="hero-title" data-depth="7" className="font-display text-[3.25rem] leading-[0.94] tracking-[-0.02em] text-ink sm:text-display-xl">
             {lines.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.06em]">
                 <span
@@ -49,7 +49,7 @@ export function Hero() {
           </h1>
         </div>
 
-        <div className="animate-settle md:mt-9 md:max-w-md" style={{ animationDelay: "520ms" }}>
+        <div data-depth="3" className="animate-settle md:mt-9 md:max-w-md" style={{ animationDelay: "520ms" }}>
           {/* Reserved space for the compact live controls (portalled in by HeroStage) — no layout shift. */}
           <div id={HERO_CONTROLS_SLOT} className="pointer-events-auto mb-5 h-11 sm:mb-6 lg:hidden" />
           <p className="text-body leading-relaxed text-ink/75 md:text-lead">

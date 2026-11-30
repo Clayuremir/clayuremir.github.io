@@ -134,8 +134,8 @@ function Catalog() {
               disabled={!selected && count === 0}
               onClick={() => update({ category: c.id === "all" ? null : c.id })}
               className={cn(
-                "flex h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-ui font-semibold transition-colors duration-300 disabled:opacity-35",
-                selected ? "border-ink bg-ink text-ivory" : "border-ink/12 text-ink/75 hover:border-ink/40 hover:text-ink",
+                "pill-3d flex h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-ui font-semibold disabled:opacity-35",
+                selected ? "border-ink bg-ink text-ivory" : "border-ink/12 bg-ivory text-ink/75 hover:border-ink/40 hover:text-ink",
               )}
             >
               {c.label}

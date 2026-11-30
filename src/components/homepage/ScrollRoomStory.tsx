@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { Armchair, Calculator, LayoutTemplate, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Tilt } from "@/components/ui/Tilt";
 import { CanvasErrorBoundary } from "@/components/studio/CanvasErrorBoundary";
 import { loadGsap } from "@/lib/motion/gsap";
 import { PIECES, PIECE_DETAILS, ROOM_TOTAL, createStoryProgress, landedCount, stepAt } from "@/lib/homepage/roomStory";
@@ -131,11 +132,11 @@ export function ScrollRoomStory() {
         <div className="sticky top-0 flex h-svh flex-col justify-center pt-header md:pt-header-lg">
           <Container className="grid items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
-              <p className="eyebrow flex items-center gap-3 text-oak">
+              <p data-depth="12" className="eyebrow flex items-center gap-3 text-oak">
                 <span aria-hidden className="h-px w-8 bg-current opacity-60" />
                 How it works
               </p>
-              <h2 id="how-title" className="mt-3 font-display text-display-sm text-ink lg:mt-5 lg:text-display-md">
+              <h2 id="how-title" data-depth="6" className="mt-3 font-display text-display-sm text-ink lg:mt-5 lg:text-display-md">
                 From an empty room to a signed quote.
               </h2>
 
@@ -168,16 +169,20 @@ export function ScrollRoomStory() {
                         <h3
                           className={cn(
                             "font-display text-title leading-tight transition-colors duration-500 lg:pt-0.5",
-                            active ? "text-ink" : "text-ink/35",
+                            active ? "text-ink" : "text-stone",
                           )}
                         >
                           {title}
                         </h3>
-                        <Icon
+                        <span
                           aria-hidden
-                          strokeWidth={1.25}
-                          className={cn("mt-1 hidden size-6 shrink-0 text-oak transition-opacity duration-500 sm:block", active ? "opacity-100" : "opacity-0")}
-                        />
+                          className={cn(
+                            "icon-tile hidden size-10 shrink-0 transition-opacity duration-500 sm:grid",
+                            active ? "opacity-100" : "opacity-0",
+                          )}
+                        >
+                          <Icon strokeWidth={1.4} className="size-5 text-oak" />
+                        </span>
                       </div>
                       <div
                         className={cn(
@@ -207,45 +212,52 @@ export function ScrollRoomStory() {
             </div>
 
             <div className="lg:col-span-7">
-              <div
-                role="img"
-                aria-label={ROOM_LABEL}
-                className="relative mx-auto aspect-[4/3] overflow-hidden rounded-card bg-sand shadow-lift"
-                style={{ width: "min(100%, calc((100svh - 13rem) * 4 / 3))" }}
-              >
-                {/* Same camera as the 3D's first frame. Without WebGL they cross-fade as you scroll. */}
-                <Image src="/images/renders/before.jpg" alt="" fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
-                <Image
-                  src="/images/renders/after.jpg"
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 760px, 100vw"
-                  className="object-cover"
-                  style={{ opacity: "clamp(0, calc((var(--story, 0) - 0.15) / 0.45), 1)" }}
-                />
-
-                {live && (
-                  <div className={cn("absolute inset-0 transition-opacity duration-700 ease-luxe", ready ? "opacity-100" : "opacity-0")}>
-                    <CanvasErrorBoundary fallback={null}>
-                      <ScrollRoomScene progress={progress} tier={setup.tier === "high" ? "high" : "low"} still={setup.still} onReady={onReady} />
-                    </CanvasErrorBoundary>
-                  </div>
-                )}
-
+              {/* The room card is a physical object too: it leans toward the cursor and catches the light. */}
+              <Tilt max={4} className="mx-auto" style={{ width: "min(100%, calc((100svh - 13rem) * 4 / 3))" }}>
                 <div
-                  aria-hidden
-                  className="absolute bottom-2 left-2 z-10 max-w-[60%] rounded-card bg-ivory/90 px-3 py-2 shadow-soft backdrop-blur-sm sm:bottom-5 sm:left-5 sm:min-w-[13rem] sm:max-w-none sm:px-5 sm:py-4"
+                  role="img"
+                  aria-label={ROOM_LABEL}
+                  className="tilt-frame relative aspect-[4/3] w-full overflow-hidden rounded-card bg-sand"
                 >
-                  <p className="eyebrow text-tiny text-stone">Furniture estimate</p>
-                  <p className="mt-1 font-display text-title-sm leading-none text-ink sm:text-figure">
-                    $
-                    {Ticker ? <Ticker value={total} /> : <span className="tabular-nums">{total.toLocaleString("en-US")}</span>}
-                  </p>
-                  <p className="mt-1.5 truncate text-caption text-stone">
-                    {last ? `+ ${last.name} · ${formatPrice(last.price)}` : "Priced as each piece lands"}
-                  </p>
+                  {/* Same camera as the 3D's first frame. Without WebGL they cross-fade as you scroll. */}
+                  <Image src="/images/renders/before.jpg" alt="" fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
+                  <Image
+                    src="/images/renders/after.jpg"
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 760px, 100vw"
+                    className="object-cover"
+                    style={{ opacity: "clamp(0, calc((var(--story, 0) - 0.15) / 0.45), 1)" }}
+                  />
+
+                  {live && (
+                    <div className={cn("absolute inset-0 transition-opacity duration-700 ease-luxe", ready ? "opacity-100" : "opacity-0")}>
+                      <CanvasErrorBoundary fallback={null}>
+                        <ScrollRoomScene
+                          progress={progress}
+                          tier={setup.tier === "high" ? "high" : "low"}
+                          still={setup.still}
+                          onReady={onReady}
+                        />
+                      </CanvasErrorBoundary>
+                    </div>
+                  )}
+                  <span aria-hidden className="glare" />
+
+                  <div
+                    aria-hidden
+                    className="glass absolute bottom-2 left-2 z-10 max-w-[60%] rounded-card px-3 py-2 sm:bottom-5 sm:left-5 sm:min-w-[13rem] sm:max-w-none sm:px-5 sm:py-4"
+                  >
+                    <p className="eyebrow text-tiny text-stone">Furniture estimate</p>
+                    <p className="mt-1 font-display text-title-sm leading-none text-ink sm:text-figure">
+                      ${Ticker ? <Ticker value={total} /> : <span className="tabular-nums">{total.toLocaleString("en-US")}</span>}
+                    </p>
+                    <p className="mt-1.5 truncate text-caption text-stone">
+                      {last ? `+ ${last.name} · ${formatPrice(last.price)}` : "Priced as each piece lands"}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Tilt>
             </div>
           </Container>
         </div>

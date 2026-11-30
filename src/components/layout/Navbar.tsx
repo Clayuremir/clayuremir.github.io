@@ -50,7 +50,7 @@ export function Navbar() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-luxe",
-          scrolled ? "border-b border-line/80 bg-ivory/85 backdrop-blur-xl" : "border-b border-transparent",
+          scrolled ? "glass border-b border-white/60" : "border-b border-transparent",
           hidden && !menuOpen && "-translate-y-full",
         )}
       >
@@ -71,7 +71,7 @@ export function Navbar() {
                     href={link.href}
                     aria-current={isActive(link.href) ? "page" : undefined}
                     className={cn(
-                      "link-underline pb-0.5 text-ui font-medium tracking-[0.01em] transition-colors duration-300",
+                      "lift-link link-underline pb-0.5 text-ui font-medium tracking-[0.01em] transition-colors duration-300",
                       isActive(link.href) ? "bg-[length:100%_1px] text-ink" : "text-ink/70 hover:text-ink",
                     )}
                   >
@@ -85,7 +85,7 @@ export function Navbar() {
           <div className="flex items-center gap-3 md:gap-6">
             <Link
               href="/contact"
-              className="link-underline hidden pb-0.5 text-ui font-medium text-ink/70 transition-colors hover:text-ink xl:inline"
+              className="lift-link link-underline hidden shrink-0 whitespace-nowrap pb-0.5 text-ui font-medium text-ink/70 transition-colors hover:text-ink xl:inline"
             >
               Book a consultation
             </Link>

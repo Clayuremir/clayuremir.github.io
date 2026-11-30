@@ -9,6 +9,7 @@ import { CATEGORIES, ROOM_LABELS, productRender, relatedFurniture } from "@/lib/
 import { TEMPLATES, templateImage } from "@/lib/studio/templates";
 import { Container } from "@/components/ui/Container";
 import { ProductCard } from "@/components/furniture/ProductCard";
+import { Tilt } from "@/components/ui/Tilt";
 import { ProductDetail } from "@/components/furniture/ProductDetail";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl } from "@/lib/utils/siteUrl";
@@ -25,7 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/furniture/[id]">)
     title: item.name,
     description: item.description,
     alternates: { canonical: `/furniture/${item.id}` },
-    openGraph: { title: `${item.name} — DreamRoom 3D`, description: item.description, images: [{ url: productRender(item.modelId), width: 640, height: 640 }] },
+    openGraph: {
+      title: `${item.name} — DreamRoom 3D`,
+      description: item.description,
+      images: [{ url: productRender(item.modelId), width: 640, height: 640 }],
+    },
   };
 }
 
@@ -117,23 +122,26 @@ async function Product({ params }: Pick<PageProps<"/furniture/[id]">, "params">)
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {inTemplates.map((template) => (
                 <li key={template.id}>
-                  <Link href={`/studio?template=${template.id}`} className="group block">
-                    <span className="relative block aspect-[3/2] overflow-hidden rounded-card bg-sand">
-                      <Image
-                        src={templateImage(template.id)}
-                        alt={`${template.name}, rendered in the 3D studio`}
-                        fill
-                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                        className="object-cover transition-transform duration-[1200ms] ease-luxe group-hover:scale-[1.03]"
-                      />
-                    </span>
-                    <span className="mt-4 flex items-baseline justify-between gap-3">
-                      <span className="font-display text-2xl text-ink">{template.name}</span>
-                      <span className="text-note text-stone">{ROOM_LABELS[template.room]}</span>
-                    </span>
-                    <span className="mt-1 block text-ui leading-relaxed text-stone">{template.summary}</span>
-                    <span className="link-underline mt-3 inline-block pb-0.5 text-ui font-semibold text-oak">Open in the 3D studio</span>
-                  </Link>
+                  <Tilt>
+                    <Link href={`/studio?template=${template.id}`} className="group block">
+                      <span className="tilt-frame relative block aspect-[3/2] overflow-hidden rounded-card bg-sand">
+                        <Image
+                          src={templateImage(template.id)}
+                          alt={`${template.name}, rendered in the 3D studio`}
+                          fill
+                          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                          className="tilt-media object-cover"
+                        />
+                        <span aria-hidden className="glare" />
+                      </span>
+                      <span className="mt-4 flex items-baseline justify-between gap-3">
+                        <span className="font-display text-2xl text-ink">{template.name}</span>
+                        <span className="text-note text-stone">{ROOM_LABELS[template.room]}</span>
+                      </span>
+                      <span className="mt-1 block text-ui leading-relaxed text-stone">{template.summary}</span>
+                      <span className="link-underline mt-3 inline-block pb-0.5 text-ui font-semibold text-oak">Open in the 3D studio</span>
+                    </Link>
+                  </Tilt>
                 </li>
               ))}
             </ul>

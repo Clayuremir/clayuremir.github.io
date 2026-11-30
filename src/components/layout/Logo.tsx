@@ -20,7 +20,7 @@ export function Logo({ className, tone = "dark", onClick }: LogoProps) {
       <span
         className={cn(
           "mt-0.5 rounded-full border px-1.5 py-[3px] text-micro font-bold tracking-[0.12em] transition-colors duration-300",
-          tone === "dark" ? "border-ink/25 group-hover:border-oak group-hover:text-oak" : "border-ivory/30",
+          tone === "dark" ? "chip-3d border-ink/25 bg-ivory group-hover:border-oak group-hover:text-oak" : "border-ivory/30",
         )}
       >
         3D

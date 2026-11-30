@@ -117,8 +117,8 @@ export function ConsultationForm() {
             <label
               key={method.value}
               className={cn(
-                "flex h-11 cursor-pointer items-center justify-center rounded-field border text-ui font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink/40",
-                preferred === method.value ? "border-ink bg-ink text-ivory" : "border-ink/15 text-ink hover:border-ink/50",
+                "pill-3d flex h-11 cursor-pointer items-center justify-center rounded-field border text-ui font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink/40",
+                preferred === method.value ? "border-ink bg-ink text-ivory" : "border-ink/15 bg-ivory text-ink hover:border-ink/50",
               )}
             >
               <input type="radio" value={method.value} className="sr-only" {...register("preferredContact")} />

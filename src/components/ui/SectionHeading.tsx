@@ -33,11 +33,13 @@ export function SectionHeading({
       )}
     >
       <div className={cn("max-w-2xl", centered && "mx-auto")}>
-        <p className={cn("eyebrow mb-5 flex items-center gap-3", tone === "dark" ? "text-oak" : "text-oat", centered && "justify-center")}>
+        <p data-depth="12" className={cn("eyebrow mb-5 flex items-center gap-3", tone === "dark" ? "text-oak" : "text-oat", centered && "justify-center")}>
           <span aria-hidden className="h-px w-8 bg-current opacity-60" />
           {eyebrow}
         </p>
-        <Heading className={cn("font-display text-display-lg", tone === "dark" ? "text-ink" : "text-ivory")}>{title}</Heading>
+        <Heading data-depth="6" className={cn("font-display text-display-lg", tone === "dark" ? "text-ink" : "text-ivory")}>
+          {title}
+        </Heading>
         {description && (
           <p className={cn("mt-6 max-w-xl text-lead leading-relaxed", tone === "dark" ? "text-stone" : "text-ivory/70", centered && "mx-auto")}>
             {description}

@@ -46,12 +46,12 @@ export function Dialog({ open, onClose, title, description, children, size = "md
       }}
       className={cn(
         "m-auto max-h-[min(92dvh,860px)] w-[calc(100%-2rem)] overflow-visible bg-transparent p-0 text-ink",
-        "backdrop:bg-ink/35 backdrop:backdrop-blur-[3px] open:animate-[fade_0.4s_var(--ease-luxe)_both]",
+        "backdrop:bg-ink/35 backdrop:backdrop-blur-[3px] open:animate-[dialog-in_0.5s_var(--ease-luxe)_both]",
         widths[size],
       )}
     >
       {open && (
-        <div className={cn("max-h-[min(92dvh,860px)] overflow-y-auto rounded-card border border-line bg-ivory shadow-lift", className)}>
+        <div className={cn("max-h-[min(92dvh,860px)] overflow-y-auto rounded-card border border-line bg-ivory shadow-lift [box-shadow:inset_0_1px_0_rgb(255_255_255/0.8),var(--shadow-lift)]", className)}>
           <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-ivory/95 px-6 pb-4 pt-5 backdrop-blur">
             <div className="min-w-0">
               <h2 id={titleId} className="font-display text-title leading-tight text-ink">

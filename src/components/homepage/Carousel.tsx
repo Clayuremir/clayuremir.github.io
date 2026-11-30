@@ -52,7 +52,14 @@ export function Carousel({ label, children, footer, className }: CarouselProps) 
   return (
     <div className={className}>
       <Container>
-        <div ref={track} role="region" aria-label={label} tabIndex={0} className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2">
+        {/* Room above and below for the cards' lift and shadow (the scroller clips), with the outer spacing unchanged. */}
+        <div
+          ref={track}
+          role="region"
+          aria-label={label}
+          tabIndex={0}
+          className="no-scrollbar -mb-8 -mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-10 pt-6"
+        >
           {children}
         </div>
       </Container>

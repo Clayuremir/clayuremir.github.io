@@ -29,7 +29,7 @@ export function Footer() {
                 <ul className="mt-5 space-y-3">
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <Link href={link.href} className="link-underline pb-0.5 text-body text-ivory/80 transition-colors hover:text-ivory">
+                      <Link href={link.href} className="lift-link link-underline pb-0.5 text-body text-ivory/80 transition-colors hover:text-ivory">
                         {link.label}
                       </Link>
                     </li>
@@ -70,7 +70,14 @@ export function Footer() {
       </Container>
 
       {/* Decorative wordmark, drawn as SVG so it isn't read out or treated as low-contrast text. */}
-      <svg aria-hidden focusable="false" viewBox="0 0 1000 150" className="pointer-events-none block w-full select-none text-ivory/[0.06]">
+      <svg
+        aria-hidden
+        focusable="false"
+        viewBox="0 0 1000 150"
+        data-depth="-16"
+        // Tipped back like lettering set into the floor, drifting with the cursor.
+        className="pointer-events-none block w-full origin-bottom select-none text-ivory/[0.08] [transform:perspective(700px)_rotateX(34deg)]"
+      >
         <text x="500" y="146" textAnchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" fill="currentColor" fontSize="190" className="font-display">
           {site.wordmark}
         </text>

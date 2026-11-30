@@ -4,6 +4,7 @@ import { site } from "@/lib/data/site";
 import { Container } from "@/components/ui/Container";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Button } from "@/components/ui/Button";
+import { Tilt } from "@/components/ui/Tilt";
 import { ConsultationForm } from "@/components/contact/ConsultationForm";
 
 export const metadata: Metadata = {
@@ -52,20 +53,26 @@ export default function ContactPage() {
             <div>
               <h2 className="eyebrow text-stone">The studio</h2>
               <ul className="mt-6 space-y-4 text-body text-ink">
-                <li className="flex items-start gap-3">
-                  <Mail aria-hidden strokeWidth={1.5} className="mt-0.5 size-[18px] shrink-0 text-oak" />
+                <li className="flex items-center gap-3">
+                  <span aria-hidden className="icon-tile size-9 shrink-0">
+                    <Mail strokeWidth={1.5} className="size-[18px] text-oak" />
+                  </span>
                   <a href={`mailto:${site.email}`} className="link-underline pb-0.5">
                     {site.email}
                   </a>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Phone aria-hidden strokeWidth={1.5} className="mt-0.5 size-[18px] shrink-0 text-oak" />
+                <li className="flex items-center gap-3">
+                  <span aria-hidden className="icon-tile size-9 shrink-0">
+                    <Phone strokeWidth={1.5} className="size-[18px] text-oak" />
+                  </span>
                   <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="link-underline pb-0.5">
                     {site.phone}
                   </a>
                 </li>
-                <li className="flex items-start gap-3">
-                  <MapPin aria-hidden strokeWidth={1.5} className="mt-0.5 size-[18px] shrink-0 text-oak" />
+                <li className="flex items-center gap-3">
+                  <span aria-hidden className="icon-tile size-9 shrink-0">
+                    <MapPin strokeWidth={1.5} className="size-[18px] text-oak" />
+                  </span>
                   <span>
                     {site.address.map((line) => (
                       <span key={line} className="block">
@@ -74,25 +81,29 @@ export default function ContactPage() {
                     ))}
                   </span>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Clock aria-hidden strokeWidth={1.5} className="mt-0.5 size-[18px] shrink-0 text-oak" />
+                <li className="flex items-center gap-3">
+                  <span aria-hidden className="icon-tile size-9 shrink-0">
+                    <Clock strokeWidth={1.5} className="size-[18px] text-oak" />
+                  </span>
                   {site.hours}
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-card bg-linen p-6">
-              <p className="font-display text-2xl leading-snug text-ink">Already designed your room?</p>
-              <p className="mt-2 text-body-sm leading-relaxed text-stone">
-                Request a quote straight from the 3D studio — we receive the exact layout, finishes and estimate.
-              </p>
-              <Button href="/studio" variant="secondary" size="sm" arrow className="mt-5">
-                Open the 3D studio
-              </Button>
-            </div>
+            <Tilt max={5}>
+              <div className="raised rounded-card p-6">
+                <p className="font-display text-2xl leading-snug text-ink">Already designed your room?</p>
+                <p className="mt-2 text-body-sm leading-relaxed text-stone">
+                  Request a quote straight from the 3D studio — we receive the exact layout, finishes and estimate.
+                </p>
+                <Button href="/studio" variant="secondary" size="sm" arrow className="mt-5">
+                  Open the 3D studio
+                </Button>
+              </div>
+            </Tilt>
           </div>
 
-          <div className="rounded-card border border-line bg-ivory p-6 shadow-soft md:p-10">
+          <div className="rounded-card border border-line bg-ivory p-6 shadow-lift [box-shadow:inset_0_1px_0_#fff,var(--shadow-lift)] md:p-10">
             <h2 className="font-display text-display-sm text-ink">Book a free consultation</h2>
             <p className="mt-2 mb-8 text-body-sm text-stone">All fields are required unless marked optional.</p>
             <ConsultationForm />

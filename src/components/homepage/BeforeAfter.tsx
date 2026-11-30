@@ -46,7 +46,7 @@ export function BeforeAfter() {
         </Reveal>
         <div className="lg:col-span-4">
           <Reveal>
-            <p className="eyebrow text-stone">What went in</p>
+            <p data-depth="10" className="eyebrow text-stone">What went in</p>
             <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10 text-body-sm">
               {placed.map((item) => (
                 <li key={item.id} className="flex items-baseline justify-between gap-4 py-2.5">

@@ -62,7 +62,7 @@ export function ProductDetail({ item }: { item: FurnitureItem }) {
           onPointerEnter={engage}
           onPointerDown={engage}
           onFocus={engage}
-          className="relative aspect-square overflow-hidden rounded-card bg-photo md:aspect-[5/4]"
+          className="relative aspect-square overflow-hidden rounded-card bg-photo shadow-lift [box-shadow:inset_0_1px_0_rgb(255_255_255/0.7),var(--shadow-lift)] md:aspect-[5/4]"
         >
           {/* The studio render shares the 3D view's framing, so it doubles as the poster. */}
           <Image src={productRender(item.modelId)} alt={`${item.name} — studio render`} fill preload sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover" />
@@ -189,7 +189,7 @@ export function ProductDetail({ item }: { item: FurnitureItem }) {
               ["Height", item.dimensions.h],
             ] as const
           ).map(([label, cm]) => (
-            <div key={label} className="rounded-card bg-linen px-3 py-3">
+            <div key={label} className="raised rounded-card px-3 py-3">
               <dt className="text-caption text-stone">{label}</dt>
               <dd className="mt-1 font-display text-2xl leading-none tabular-nums text-ink">
                 {cm}

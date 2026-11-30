@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { Reveal } from "@/components/ui/Reveal";
+import { Tilt } from "@/components/ui/Tilt";
 
 export const metadata: Metadata = {
   title: "About",
@@ -88,13 +89,28 @@ export default function AboutPage() {
       <section aria-labelledby="story" className="bg-ivory py-block md:py-block-lg">
         <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-6">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
-              <Image src={projects[0].image} alt="A finished living room with oak floors and a low linen sofa" fill preload fetchPriority="high" sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <div className="float">
+              <Tilt>
+                <div className="tilt-frame relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
+                  <Image
+                    src={projects[0].image}
+                    alt="A finished living room with oak floors and a low linen sofa"
+                    fill
+                    preload
+                    fetchPriority="high"
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    className="tilt-media object-cover"
+                  />
+                  <span aria-hidden className="glare" />
+                </div>
+              </Tilt>
             </div>
           </Reveal>
           <Reveal className="lg:col-span-6">
-            <p className="eyebrow text-oak">Our story</p>
-            <h2 id="story" className="mt-4 font-display text-display-md text-ink">
+            <p data-depth="12" className="eyebrow text-oak">
+              Our story
+            </p>
+            <h2 id="story" data-depth="6" className="mt-4 font-display text-display-md text-ink">
               It started with a sofa that didn&rsquo;t fit.
             </h2>
             <div className="mt-6 space-y-4 text-lead leading-relaxed text-stone">
@@ -119,14 +135,18 @@ export default function AboutPage() {
       {/* Philosophy */}
       <section aria-labelledby="philosophy" className="bg-linen py-block md:py-block-lg">
         <Container>
-          <p className="eyebrow text-oak">Philosophy</p>
-          <h2 id="philosophy" className="mt-4 max-w-2xl font-display text-display-md text-ink">
+          <p data-depth="12" className="eyebrow text-oak">
+            Philosophy
+          </p>
+          <h2 id="philosophy" data-depth="6" className="mt-4 max-w-2xl font-display text-display-md text-ink">
             Three things we won&rsquo;t compromise on.
           </h2>
           <Reveal stagger={0.12} className="mt-12 grid gap-10 md:grid-cols-3">
             {principles.map(({ Icon, title, body }) => (
               <div key={title} data-reveal>
-                <Icon aria-hidden strokeWidth={1.3} className="size-8 text-oak" />
+                <span aria-hidden className="icon-tile size-14">
+                  <Icon strokeWidth={1.3} className="size-7 text-oak" />
+                </span>
                 <h3 className="mt-5 font-display text-title-lg leading-tight text-ink">{title}</h3>
                 <p className="mt-3 text-body leading-relaxed text-stone">{body}</p>
               </div>
@@ -138,17 +158,25 @@ export default function AboutPage() {
       {/* Services */}
       <section aria-labelledby="services" className="bg-ivory py-block md:py-block-lg">
         <Container>
-          <p className="eyebrow text-oak">Services</p>
-          <h2 id="services" className="mt-4 max-w-2xl font-display text-display-md text-ink">
+          <p data-depth="12" className="eyebrow text-oak">
+            Services
+          </p>
+          <h2 id="services" data-depth="6" className="mt-4 max-w-2xl font-display text-display-md text-ink">
             As much or as little help as you want.
           </h2>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map(({ Icon, title, price, body }) => (
-              <li key={title} className="flex flex-col bg-ivory p-7">
-                <Icon aria-hidden strokeWidth={1.4} className="size-6 text-oak" />
-                <h3 className="mt-5 text-lead font-semibold text-ink">{title}</h3>
-                <p className="mt-1 text-ui font-semibold tabular-nums text-walnut">{price}</p>
-                <p className="mt-3 text-body-sm leading-relaxed text-stone">{body}</p>
+              <li key={title}>
+                <Tilt max={5} className="group h-full">
+                  <div className="raised flex h-full flex-col rounded-card p-7">
+                    <span aria-hidden className="icon-tile size-11">
+                      <Icon strokeWidth={1.4} className="size-5 text-oak" />
+                    </span>
+                    <h3 className="mt-5 text-lead font-semibold text-ink">{title}</h3>
+                    <p className="mt-1 text-ui font-semibold tabular-nums text-walnut">{price}</p>
+                    <p className="mt-3 text-body-sm leading-relaxed text-stone">{body}</p>
+                  </div>
+                </Tilt>
               </li>
             ))}
           </ul>
@@ -158,19 +186,30 @@ export default function AboutPage() {
       {/* Team */}
       <section aria-labelledby="team" className="bg-linen py-block md:py-block-lg">
         <Container>
-          <p className="eyebrow text-oak">The team</p>
-          <h2 id="team" className="mt-4 max-w-2xl font-display text-display-md text-ink">
+          <p data-depth="12" className="eyebrow text-oak">
+            The team
+          </p>
+          <h2 id="team" data-depth="6" className="mt-4 max-w-2xl font-display text-display-md text-ink">
             Architects, designers and one very particular 3D engineer.
           </h2>
           <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((person) => (
               <li key={person.name}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
-                  <Image src={person.image} alt={`Portrait of ${person.name}`} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw" className="object-cover" />
-                </div>
-                <h3 className="mt-5 font-display text-title leading-tight text-ink">{person.name}</h3>
-                <p className="mt-1 text-ui font-semibold text-walnut">{person.role}</p>
-                <p className="mt-3 text-body-sm leading-relaxed text-stone">{person.bio}</p>
+                <Tilt>
+                  <div className="tilt-frame relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
+                    <Image
+                      src={person.image}
+                      alt={`Portrait of ${person.name}`}
+                      fill
+                      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"
+                      className="tilt-media object-cover"
+                    />
+                    <span aria-hidden className="glare" />
+                  </div>
+                  <h3 className="lift mt-5 font-display text-title leading-tight text-ink">{person.name}</h3>
+                  <p className="mt-1 text-ui font-semibold text-walnut">{person.role}</p>
+                  <p className="mt-3 text-body-sm leading-relaxed text-stone">{person.bio}</p>
+                </Tilt>
               </li>
             ))}
           </ul>
@@ -182,8 +221,12 @@ export default function AboutPage() {
       <section aria-labelledby="why" className="bg-charcoal py-20 text-ivory md:py-28">
         <Container className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="eyebrow text-oat">Why DreamRoom</p>
-            <h2 id="why" className="mt-4 font-display text-display-md">Fewer surprises on delivery day.</h2>
+            <p data-depth="12" className="eyebrow text-oat">
+              Why DreamRoom
+            </p>
+            <h2 id="why" data-depth="6" className="mt-4 font-display text-display-md">
+              Fewer surprises on delivery day.
+            </h2>
             <p className="mt-5 text-body leading-relaxed text-ivory/70">
               You see the room before it exists, the estimate before you commit, and a designer before anything is ordered.
             </p>
@@ -196,11 +239,13 @@ export default function AboutPage() {
               </Button>
             </div>
           </div>
-          <dl className="grid grid-cols-2 gap-px self-end overflow-hidden rounded-card bg-ivory/10 lg:col-span-6 lg:col-start-7">
+          <dl className="grid grid-cols-2 gap-3 self-end lg:col-span-6 lg:col-start-7">
             {facts.map((fact) => (
-              <div key={fact.label} className="bg-charcoal p-6 md:p-8">
+              <div key={fact.label} className="raised-dark rounded-card p-6 md:p-8">
                 <dt className="sr-only">{fact.label}</dt>
-                <dd className="font-display text-6xl leading-none tabular-nums">{fact.value}</dd>
+                <dd data-depth="8" className="font-display text-6xl leading-none tabular-nums">
+                  {fact.value}
+                </dd>
                 <dd className="mt-3 text-ui leading-snug text-ivory/65">{fact.label}</dd>
               </div>
             ))}

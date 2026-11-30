@@ -20,7 +20,7 @@ export function StoryContent({ story }: { story: Testimonial }) {
     <>
       <blockquote className="font-display text-quote text-ink">{story.quote}</blockquote>
       <figcaption className="mt-10 flex items-center gap-4">
-        <span aria-hidden className="grid size-12 place-items-center rounded-full bg-sand font-display text-lg text-walnut">
+        <span aria-hidden className="icon-tile size-12 rounded-full font-display text-lg text-walnut">
           {initials(story.name)}
         </span>
         <span>

@@ -48,6 +48,19 @@ A premium interior design platform: explore rooms in real-time 3D, customise fur
 
 Catalogue thumbnails are rendered from the 3D models: open `/dev/product/<modelId>` in dev, capture at 640×640 into `assets-src/renders/products/`, then run `node scripts/process-renders.mjs`. Template stills work the same way: `/dev/template/<id>` (and `/dev/template/<id>/before` for the empty room), captured at 1500×1000 into `assets-src/renders/rooms/`. `npm run check:templates` checks every template: valid design, every piece inside the room, no overlapping furniture.
 
+## 3D interface
+
+Every part of the site is treated as a physical object in 3D space, while text, links and buttons stay real HTML (readable, focusable, indexable):
+
+- **Live 3D products**: catalogue cards show the actual 3D furniture models, which turn toward the cursor, lift on hover and swing in when first seen. One shared, transparent WebGL canvas (`three/shelf/ShelfCanvas`) draws every visible model into its own card (per-card viewport and scissor), so a grid of 3D products costs one WebGL context and draws only while something moves. The studio render shows until the model is ready (same camera, so the swap is seamless) and stays without WebGL.
+- **Tilting cards** (`Tilt`): room, collection, portfolio, project, team, template and info cards lean toward the cursor, catch a moving sheen of light, cast a shadow opposite the lean, and lift their titles off the surface; their images sit deeper than the frame.
+- **Physical buttons and pills**: buttons have an edge, lift on hover and press down on click; filter tabs and choices press in when selected.
+- **Depth and parallax**: one page-wide listener moves eyebrows, headings and decorative pieces (`data-depth`) at different depths with the cursor.
+- **3D entrances**: content rises out of depth as it scrolls in (the shared `Reveal`), large images fold up as they enter (CSS scroll-driven), dialogs swing up, hero lines flip upright.
+- **Materials**: a frosted-glass header and panels, raised icon tiles and info panels, recessed form fields, a floating quote ornament, and a footer wordmark that lies back in perspective.
+
+Touch screens get the same depth without the cursor effects; reduced motion turns off the movement (no tilt, drift or float) and keeps the look.
+
 ## Performance & quality
 
 - **3D on engagement**: the homepage hero and product viewers paint a still render first (same framing) and start three.js when you move, touch, type or reach for the viewer — the hero also after a few idle seconds — so loading and the first scroll stay smooth. The scroll-story room loads about a screen before you reach it and draws a frame only when the scroll moves.
