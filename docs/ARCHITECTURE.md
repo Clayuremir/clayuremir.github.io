@@ -49,7 +49,7 @@ dreamroom-3d/
    │  │  ├─ layout.tsx
    │  │  └─ page.tsx
    │  ├─ d/[shareId]/page.tsx       # shared design viewer (Phase 6)
-   │  └─ dev/render/[shot]/page.tsx # dev-only render rig for posters/before-after
+   │  └─ dev/render/[shot]/page.dev.tsx # dev-only render rig for posters/before-after
    ├─ components/
    │  ├─ layout/     # Navbar, MobileMenu, Footer, SmoothScroll, Logo
    │  ├─ ui/         # Button, Container, Eyebrow, SectionHeading, Reveal, ...
@@ -399,3 +399,13 @@ The client doesn't want accounts, so everything that needed Supabase was taken o
 - The studio top bar lost Save and Share, so Reset and Save image now show from 1024 px.
 - Site copy that promised accounts or share links was reworded (How it works, About → Services, one testimonial).
 - A full snapshot of the source before this change is in `../dreamroom-3d-before-supabase-removal.zip` (next to the project folder), so the Supabase version can be restored if ever needed. The Phase 6 log above describes what it did.
+
+### 2026-11-30 — Live on GitHub Pages
+
+- **Where**: https://sayan30082000.github.io/DreamRoom-3D/ — the `gh-pages` branch, rebuilt by `.github/workflows/pages.yml` on every push to `main`.
+- **Static build** (`npm run build:pages` → `out/`, switched by `GITHUB_PAGES=true` in `next.config.ts`): `output: "export"`, base path `/DreamRoom-3D`, `trailingSlash` (GitHub Pages can't serve `furniture.html` next to the `furniture/` folder of product pages). Cache Components and partial prefetching are off because `next build` refuses partial prerendering in export mode; nothing in the app needs them to work, only to stream on a server.
+- **Images**: no optimiser on a static host, so `src/lib/utils/imageLoader.ts` asks Unsplash's CDN for each width and serves the site's own (already compressed) images under the base path. It has no `"use client"`, because the hero poster calls `getImageProps` on the server.
+- **Left out of the static build** with `pageExtensions: ["tsx"]`: `robots.ts` / `sitemap.ts` (route handlers can't be exported alongside Cache Components' segment-config rules, and under `/DreamRoom-3D/` crawlers never read them) and the `/dev` render rigs, now named `page.dev.tsx` (they need `instant = false`, which needs Cache Components). The normal build lists `dev.tsx` as a page extension, so the rigs still work in `next dev`.
+- **Base-path fixes**: the furniture and projects filters write their URL with `window.location.pathname` (which includes the base path) instead of `usePathname()` (which doesn't).
+- **Windows export bug** (Next 16.4.6): prefetch files are written as nested folders (`__next.(site)/rooms/__PAGE__.txt`) instead of the flat names the router requests (`__next.(site).rooms.__PAGE__.txt`). `scripts/build-pages.mjs` flattens them, so a Windows build matches the Linux one CI makes. It also writes `.nojekyll`, otherwise GitHub's Jekyll step drops `_next/`.
+- **Checked locally** with `npm run preview:pages` (serves `out/` the way GitHub Pages does): home, client-side navigation, furniture filters (reload included), product page + 3D viewer, Add to my design → studio, projects filter, trailing-slash redirect, the 404 page, fonts, and no failed requests.

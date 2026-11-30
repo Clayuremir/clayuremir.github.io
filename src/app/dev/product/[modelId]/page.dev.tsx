@@ -13,7 +13,7 @@ export function generateStaticParams() {
   return furniture.map((item) => ({ modelId: item.modelId }));
 }
 
-export default async function ProductPage({ params }: PageProps<"/dev/product/[modelId]">) {
+export default async function ProductPage({ params }: { params: Promise<{ modelId: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
   const { modelId } = await params;
   const product = furniture.find((item) => item.modelId === modelId);

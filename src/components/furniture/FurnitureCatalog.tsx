@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { FurnitureCategory } from "@/types";
 import { furniture } from "@/lib/data/furniture";
@@ -41,7 +41,6 @@ export function FurnitureCatalog() {
 }
 
 function Catalog() {
-  const pathname = usePathname();
   // The page is prerendered with the full catalogue and hydrated as is; filters
   // in the URL are applied right after. (Reading them during render would make
   // React discard the server HTML and render all cards again on the client.)
@@ -58,7 +57,7 @@ function Catalog() {
     const next = { ...filters, ...patch };
     setFilters(next);
     // `null` state lets Next.js keep its router in sync with the new URL.
-    window.history.replaceState(null, "", `${pathname}${filtersToQuery(next)}`);
+    window.history.replaceState(null, "", `${window.location.pathname}${filtersToQuery(next)}`);
   };
   const active = filters.category || filters.room || filters.material || filters.price || filters.query.trim();
 

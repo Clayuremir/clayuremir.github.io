@@ -4,6 +4,8 @@
 
 A premium interior design platform: explore rooms in real-time 3D, customise furniture, finishes and lighting, watch the budget update live, and request a quotation.
 
+**Live site:** https://sayan30082000.github.io/DreamRoom-3D/
+
 > Portfolio build. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full architecture, design system, 8-phase roadmap and a log of every phase.
 
 ## Status
@@ -17,7 +19,7 @@ A premium interior design platform: explore rooms in real-time 3D, customise fur
 | 5 | Undo/redo, autosave + restore, design files | ✅ Done |
 | 6 | Quotation requests, consultation form (accounts, cloud saving and share links were built with Supabase, then removed on request — see the Phase 6 note in the docs) | ✅ Done |
 | 7 | Furniture catalogue + 3D product pages, room templates, rooms, projects, about | ✅ Done |
-| 8 | Performance, accessibility, SEO, cross-device QA, deploy setup | ✅ Done (deploy-ready; going live needs a GitHub repo + Netlify site) |
+| 8 | Performance, accessibility, SEO, cross-device QA, deploy setup | ✅ Done (live on GitHub Pages; Netlify-ready too) |
 
 ### The site
 
@@ -67,7 +69,22 @@ npm run dev        # http://localhost:3000
 npm run build      # production build (type-checks too)
 npm run lint
 npm run check:templates   # validates the studio's starting layouts
+npm run build:pages       # static GitHub Pages build into out/
+npm run preview:pages     # serves out/ like GitHub Pages: http://localhost:3212/DreamRoom-3D/
 ```
+
+## Live on GitHub Pages
+
+Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml): it builds a static export (`npm run build:pages`) and publishes it to the `gh-pages` branch, which GitHub Pages serves at https://sayan30082000.github.io/DreamRoom-3D/.
+
+The static build differs from the normal one only where a static host needs it (see `next.config.ts`):
+
+- every URL sits under `/DreamRoom-3D/`, and pages are `folder/index.html` (`trailingSlash`);
+- Cache Components / partial prerendering are off, since they need a server; every page is prerendered whole instead;
+- `next/image` uses `src/lib/utils/imageLoader.ts`: Unsplash photos are resized by Unsplash's CDN, and the site's own images are served as they are;
+- `robots.txt`, `sitemap.xml` and the `/dev` render rigs (`page.dev.tsx`) are left out.
+
+Repository setting, once: **Settings → Pages → Build and deployment → Deploy from a branch → `gh-pages` / root**.
 
 ## Deploying to Netlify
 

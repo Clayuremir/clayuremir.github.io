@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import type { Project, RoomType } from "@/types";
 import { projects } from "@/lib/data/projects";
 import { ROOM_LABELS } from "@/lib/data/catalog";
@@ -52,7 +52,6 @@ export function ProjectsGallery() {
 }
 
 function Gallery() {
-  const pathname = usePathname();
   // Prerendered with every project and hydrated as is; a ?room= filter applies right after.
   const [room, setRoom] = useState<RoomType | null>(null);
   useEffect(() => {
@@ -65,7 +64,8 @@ function Gallery() {
 
   const choose = (next: RoomType | null) => {
     setRoom(next);
-    window.history.replaceState(null, "", next ? `${pathname}?room=${next}` : pathname);
+    const path = window.location.pathname;
+    window.history.replaceState(null, "", next ? `${path}?room=${next}` : path);
   };
 
   return (

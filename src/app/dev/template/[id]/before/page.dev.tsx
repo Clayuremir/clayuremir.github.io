@@ -9,7 +9,7 @@ export function generateStaticParams() {
   return TEMPLATES.map((template) => ({ id: template.id }));
 }
 
-export default async function TemplateBeforePage({ params }: PageProps<"/dev/template/[id]/before">) {
+export default async function TemplateBeforePage({ params }: { params: Promise<{ id: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
   const { id } = await params;
   if (!getTemplate(id)) notFound();

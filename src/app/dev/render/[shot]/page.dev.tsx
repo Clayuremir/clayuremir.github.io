@@ -14,7 +14,7 @@ export function generateStaticParams() {
   return SHOTS.map((shot) => ({ shot }));
 }
 
-export default async function RenderPage({ params }: PageProps<"/dev/render/[shot]">) {
+export default async function RenderPage({ params }: { params: Promise<{ shot: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
   const { shot } = await params;
   if (!SHOTS.includes(shot as Shot)) notFound();
