@@ -93,7 +93,7 @@ function ReviewFormView({ onSent }: { onSent: () => void }) {
       <Honeypot {...register("website")} />
 
       <FormAlert tone="info">We&rsquo;ll open your email app with your review filled in — you just press send.</FormAlert>
-      <Button type="submit">Continue in your email app</Button>
+      <Button type="submit">Send my review</Button>
     </form>
   );
 }

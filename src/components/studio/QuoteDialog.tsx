@@ -124,7 +124,7 @@ function QuoteFormView({ onSent }: { onSent: () => void }) {
       </FormAlert>
 
       <Button type="submit" className="w-full">
-        Continue in your email app
+        Request my quote
       </Button>
     </form>
   );
