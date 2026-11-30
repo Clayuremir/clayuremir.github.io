@@ -54,11 +54,11 @@ export function Dialog({ open, onClose, title, description, children, size = "md
         <div className={cn("max-h-[min(92dvh,860px)] overflow-y-auto rounded-card border border-line bg-ivory shadow-lift", className)}>
           <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-ivory/95 px-6 pb-4 pt-5 backdrop-blur">
             <div className="min-w-0">
-              <h2 id={titleId} className="font-display text-[26px] leading-tight text-ink">
+              <h2 id={titleId} className="font-display text-title leading-tight text-ink">
                 {title}
               </h2>
               {description && (
-                <p id={descriptionId} className="mt-1 text-[13px] leading-relaxed text-stone">
+                <p id={descriptionId} className="mt-1 text-ui leading-relaxed text-stone">
                   {description}
                 </p>
               )}

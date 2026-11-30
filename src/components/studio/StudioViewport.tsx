@@ -46,7 +46,7 @@ export function StudioViewport() {
   const onContextLost = useCallback(() => setProblem("lost"), []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#ebe4d9]">
+    <div className="absolute inset-0 overflow-hidden bg-viewport">
       {tier && tier !== "none" && problem !== "lost" && (
         <CanvasErrorBoundary fallback={<Fallback problem="crashed" />}>
           <StudioScene tier={tier === "high" ? "high" : "low"} onReady={onReady} onContextLost={onContextLost} />
@@ -57,7 +57,7 @@ export function StudioViewport() {
         <div
           aria-hidden={ready}
           className={cn(
-            "pointer-events-none absolute inset-0 grid place-items-center bg-[#ebe4d9] transition-opacity duration-700 ease-luxe",
+            "pointer-events-none absolute inset-0 grid place-items-center bg-viewport transition-opacity duration-700 ease-luxe",
             ready ? "opacity-0" : "opacity-100",
           )}
         >

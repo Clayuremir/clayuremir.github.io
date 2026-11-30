@@ -12,7 +12,7 @@ import { Carousel } from "./Carousel";
 
 export function FeaturedFurniture() {
   return (
-    <section aria-labelledby="collection-title" className="overflow-hidden bg-ivory py-24 md:py-36">
+    <section aria-labelledby="collection-title" className="overflow-hidden bg-ivory py-section md:py-section-lg">
       <Container>
         <Reveal>
           <SectionHeading
@@ -50,16 +50,16 @@ export function FeaturedFurniture() {
                   />
                 )}
               </div>
-              <span className="eyebrow absolute left-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-[10px] text-ink backdrop-blur-sm">
+              <span className="eyebrow absolute left-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-tiny text-ink backdrop-blur-sm">
                 {categoryLabel(item.category)}
               </span>
             </Link>
             <div className="mt-5 flex items-start justify-between gap-4">
               <div>
                 <p className="eyebrow text-stone">{item.collection} collection</p>
-                <h3 className="mt-2 font-display text-[26px] leading-none text-ink">{item.name}</h3>
+                <h3 className="mt-2 font-display text-title leading-none text-ink">{item.name}</h3>
               </div>
-              <p className="pt-5 text-[15px] font-semibold tabular-nums text-ink">{formatPrice(item.price)}</p>
+              <p className="pt-5 text-body font-semibold tabular-nums text-ink">{formatPrice(item.price)}</p>
             </div>
             <p className="mt-2 text-sm text-stone">{item.materials[0]}</p>
             <div className="mt-4 flex items-center gap-1.5">

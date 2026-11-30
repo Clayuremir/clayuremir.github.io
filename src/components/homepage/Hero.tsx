@@ -52,18 +52,18 @@ export function Hero() {
         <div className="animate-settle md:mt-9 md:max-w-md" style={{ animationDelay: "520ms" }}>
           {/* Reserved space for the compact live controls (portalled in by HeroStage) — no layout shift. */}
           <div id={HERO_CONTROLS_SLOT} className="pointer-events-auto mb-5 h-11 sm:mb-6 lg:hidden" />
-          <p className="text-[15px] leading-relaxed text-ink/75 md:text-[17px]">
+          <p className="text-body leading-relaxed text-ink/75 md:text-lead">
             Walk through beautifully designed rooms in 3D, make every piece your own, and watch the cost update as
             you go — then hand it to our designers to make it real.
           </p>
           <div className="pointer-events-auto mt-6 flex flex-wrap gap-3 md:mt-9">
-            <Button href="/studio" arrow className="flex-1 px-5 sm:h-14 sm:flex-none sm:px-8 sm:text-[15px]">
+            <Button href="/studio" arrow className="flex-1 px-5 sm:h-14 sm:flex-none sm:px-8 sm:text-body">
               Explore 3D Studio
             </Button>
             <Button
               href="/projects"
               variant="secondary"
-              className="flex-1 bg-ivory/40 px-5 backdrop-blur-sm sm:h-14 sm:flex-none sm:px-8 sm:text-[15px]"
+              className="flex-1 bg-ivory/40 px-5 backdrop-blur-sm sm:h-14 sm:flex-none sm:px-8 sm:text-body"
             >
               View projects
             </Button>
@@ -75,7 +75,7 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
       >
-        <span className="eyebrow text-[10px] text-stone">Scroll</span>
+        <span className="eyebrow text-tiny text-stone">Scroll</span>
         <span className="relative h-12 w-px overflow-hidden bg-ink/15">
           <span className="absolute inset-x-0 top-0 h-1/2 animate-[scroll-cue_2.2s_var(--ease-luxe)_infinite] bg-ink/60" />
         </span>

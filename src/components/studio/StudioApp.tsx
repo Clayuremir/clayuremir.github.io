@@ -126,11 +126,11 @@ function PreviewOverlay() {
       <button
         type="button"
         onClick={() => setPreviewing(false)}
-        className="absolute right-4 top-4 z-20 flex h-10 items-center gap-2 rounded-full border border-white/70 bg-ivory/85 px-4 text-[13px] font-semibold text-ink shadow-soft backdrop-blur-xl transition-colors hover:bg-ivory"
+        className="absolute right-4 top-4 z-20 flex h-10 items-center gap-2 rounded-full border border-white/70 bg-ivory/85 px-4 text-ui font-semibold text-ink shadow-soft backdrop-blur-xl transition-colors hover:bg-ivory"
       >
         <X aria-hidden strokeWidth={1.8} className="size-4" />
         Exit preview
-        <kbd className="ml-1 hidden rounded border border-line px-1.5 text-[10px] text-stone sm:inline">Esc</kbd>
+        <kbd className="ml-1 hidden rounded border border-line px-1.5 text-tiny text-stone sm:inline">Esc</kbd>
       </button>
       <div className="pointer-events-none absolute bottom-6 left-6 z-20 max-w-[80vw] md:bottom-10 md:left-10">
         <p className="eyebrow text-walnut">DreamRoom 3D · Preview</p>
@@ -187,7 +187,7 @@ export function StudioApp() {
                 className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 lg:bottom-auto lg:top-4"
               />
               <p
-                className={`pointer-events-none absolute left-4 top-4 z-10 hidden rounded-card border border-white/60 bg-ivory/75 px-3 py-2 text-[11.5px] leading-relaxed text-stone backdrop-blur-md ${hasSelection ? "" : "xl:block"}`}
+                className={`pointer-events-none absolute left-4 top-4 z-10 hidden rounded-card border border-white/60 bg-ivory/75 px-3 py-2 text-caption leading-relaxed text-stone backdrop-blur-md ${hasSelection ? "" : "xl:block"}`}
               >
                 Click a piece to select it · drag it to move · Shift for free placement
                 <br />

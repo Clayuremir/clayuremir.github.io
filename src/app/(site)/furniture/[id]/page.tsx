@@ -84,7 +84,7 @@ async function Product({ params }: Pick<PageProps<"/furniture/[id]">, "params">)
       <JsonLd data={product} />
       <section className="bg-ivory pb-20 pt-28 md:pb-28 md:pt-36">
         <Container>
-          <nav aria-label="Breadcrumb" className="mb-8 text-[13px] text-stone">
+          <nav aria-label="Breadcrumb" className="mb-8 text-ui text-stone">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
                 <Link href="/furniture" className="link-underline pb-0.5 hover:text-ink">
@@ -108,7 +108,7 @@ async function Product({ params }: Pick<PageProps<"/furniture/[id]">, "params">)
       </section>
 
       {inTemplates.length > 0 && (
-        <section aria-labelledby="in-rooms" className="bg-linen py-20 md:py-28">
+        <section aria-labelledby="in-rooms" className="bg-linen py-block md:py-block-lg">
           <Container>
             <p className="eyebrow text-oak">See it in a room</p>
             <h2 id="in-rooms" className="mt-4 max-w-2xl font-display text-display-md text-ink">
@@ -129,10 +129,10 @@ async function Product({ params }: Pick<PageProps<"/furniture/[id]">, "params">)
                     </span>
                     <span className="mt-4 flex items-baseline justify-between gap-3">
                       <span className="font-display text-2xl text-ink">{template.name}</span>
-                      <span className="text-[12.5px] text-stone">{ROOM_LABELS[template.room]}</span>
+                      <span className="text-note text-stone">{ROOM_LABELS[template.room]}</span>
                     </span>
-                    <span className="mt-1 block text-[13.5px] leading-relaxed text-stone">{template.summary}</span>
-                    <span className="link-underline mt-3 inline-block pb-0.5 text-[13px] font-semibold text-oak">Open in the 3D studio</span>
+                    <span className="mt-1 block text-ui leading-relaxed text-stone">{template.summary}</span>
+                    <span className="link-underline mt-3 inline-block pb-0.5 text-ui font-semibold text-oak">Open in the 3D studio</span>
                   </Link>
                 </li>
               ))}
@@ -142,7 +142,7 @@ async function Product({ params }: Pick<PageProps<"/furniture/[id]">, "params">)
       )}
 
       {related.length > 0 && (
-        <section aria-labelledby="pairs-with" className="bg-ivory py-20 md:py-28">
+        <section aria-labelledby="pairs-with" className="bg-ivory py-block md:py-block-lg">
           <Container>
             <p className="eyebrow text-oak">Pairs well with</p>
             <h2 id="pairs-with" className="mt-4 font-display text-display-md text-ink">

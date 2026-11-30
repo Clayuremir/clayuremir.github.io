@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils/cn";
 import { ProductCard } from "./ProductCard";
 
 const select =
-  "h-10 cursor-pointer appearance-none rounded-full border border-ink/12 bg-ivory bg-[length:14px] bg-[right_0.8rem_center] bg-no-repeat pl-4 pr-9 text-[13px] font-medium text-ink outline-none transition-colors hover:border-ink/40 focus-visible:border-ink";
+  "h-10 cursor-pointer appearance-none rounded-full border border-ink/12 bg-ivory bg-[length:14px] bg-[right_0.8rem_center] bg-no-repeat pl-4 pr-9 text-ui font-medium text-ink outline-none transition-colors hover:border-ink/40 focus-visible:border-ink";
 const chevron = {
   backgroundImage:
     "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a7067' stroke-width='1.8'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
@@ -81,7 +81,7 @@ function Catalog() {
             value={filters.query}
             onChange={(event) => update({ query: event.target.value })}
             placeholder="Search oak, linen, desk…"
-            className="h-11 w-full rounded-full border border-ink/12 bg-ivory pl-11 pr-4 text-[14px] text-ink outline-none transition-colors placeholder:text-stone/70 hover:border-ink/40 focus:border-ink"
+            className="h-11 w-full rounded-full border border-ink/12 bg-ivory pl-11 pr-4 text-body-sm text-ink outline-none transition-colors placeholder:text-stone/70 hover:border-ink/40 focus:border-ink"
           />
         </label>
         <div className="flex flex-wrap items-center gap-2">
@@ -134,23 +134,23 @@ function Catalog() {
               disabled={!selected && count === 0}
               onClick={() => update({ category: c.id === "all" ? null : c.id })}
               className={cn(
-                "flex h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-[13px] font-semibold transition-colors duration-300 disabled:opacity-35",
+                "flex h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-ui font-semibold transition-colors duration-300 disabled:opacity-35",
                 selected ? "border-ink bg-ink text-ivory" : "border-ink/12 text-ink/75 hover:border-ink/40 hover:text-ink",
               )}
             >
               {c.label}
-              <span className={cn("text-[11px] tabular-nums", selected ? "text-ivory/70" : "text-stone")}>{count}</span>
+              <span className={cn("text-caption tabular-nums", selected ? "text-ivory/70" : "text-stone")}>{count}</span>
             </button>
           );
         })}
       </div>
 
       <div className="mt-8 flex items-center justify-between gap-4 border-t border-line pt-5">
-        <p role="status" className="text-[13px] tabular-nums text-stone">
+        <p role="status" className="text-ui tabular-nums text-stone">
           {items.length} of {furniture.length} pieces
         </p>
         {active && (
-          <button type="button" onClick={() => update({ ...EMPTY_FILTERS, sort: filters.sort })} className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
+          <button type="button" onClick={() => update({ ...EMPTY_FILTERS, sort: filters.sort })} className="flex items-center gap-1.5 text-ui font-semibold text-ink">
             <X aria-hidden strokeWidth={1.8} className="size-3.5" />
             Clear filters
           </button>
@@ -169,13 +169,13 @@ function Catalog() {
       ) : (
         <div className="mt-10 rounded-card bg-linen px-6 py-16 text-center">
           <p className="font-display text-3xl text-ink">Nothing matches that combination</p>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-stone">
+          <p className="mx-auto mt-2 max-w-md text-body-sm leading-relaxed text-stone">
             Try a different material or price range — or ask a designer to source something specific.
           </p>
           <button
             type="button"
             onClick={() => update({ ...EMPTY_FILTERS, sort: filters.sort })}
-            className="link-underline mt-6 pb-0.5 text-[14px] font-semibold text-ink"
+            className="link-underline mt-6 pb-0.5 text-body-sm font-semibold text-ink"
           >
             Clear filters
           </button>

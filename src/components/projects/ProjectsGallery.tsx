@@ -18,16 +18,16 @@ function ProjectCard({ project, eager = false }: { project: Project; eager?: boo
     <article id={project.id} className="scroll-mt-28">
       <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
         <Image src={project.image} alt={project.title} fill preload={eager} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" className="object-cover" />
-        <span className="eyebrow absolute left-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-[10px] text-ink backdrop-blur-sm">
+        <span className="eyebrow absolute left-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-tiny text-ink backdrop-blur-sm">
           {ROOM_LABELS[project.roomType]}
         </span>
       </div>
-      <h3 className="mt-5 font-display text-[28px] leading-tight text-ink">{project.title}</h3>
-      <p className="mt-1 text-[13px] text-stone">
+      <h3 className="mt-5 font-display text-title-lg leading-tight text-ink">{project.title}</h3>
+      <p className="mt-1 text-ui text-stone">
         {project.location} · {project.year}
       </p>
-      <p className="mt-3 text-[15px] leading-relaxed text-stone">{project.summary}</p>
-      <dl className="mt-4 flex gap-6 border-t border-line pt-4 text-[13px]">
+      <p className="mt-3 text-body leading-relaxed text-stone">{project.summary}</p>
+      <dl className="mt-4 flex gap-6 border-t border-line pt-4 text-ui">
         <div>
           <dt className="text-stone">Style</dt>
           <dd className="font-semibold text-ink">{project.style}</dd>
@@ -37,7 +37,7 @@ function ProjectCard({ project, eager = false }: { project: Project; eager?: boo
           <dd className="font-semibold tabular-nums text-ink">{project.areaSqm} m²</dd>
         </div>
       </dl>
-      <Link href={`/studio?room=${project.roomType}`} className="link-underline mt-4 inline-block pb-0.5 text-[13px] font-semibold text-oak">
+      <Link href={`/studio?room=${project.roomType}`} className="link-underline mt-4 inline-block pb-0.5 text-ui font-semibold text-oak">
         Start a {ROOM_LABELS[project.roomType].toLowerCase()} like this in 3D
       </Link>
     </article>
@@ -83,12 +83,12 @@ function Gallery() {
               disabled={count === 0}
               onClick={() => choose(id)}
               className={cn(
-                "flex h-10 shrink-0 items-center gap-2 rounded-full border px-5 text-[13px] font-semibold transition-colors duration-300 disabled:opacity-35",
+                "flex h-10 shrink-0 items-center gap-2 rounded-full border px-5 text-ui font-semibold transition-colors duration-300 disabled:opacity-35",
                 selected ? "border-ink bg-ink text-ivory" : "border-ink/15 text-ink/75 hover:border-ink/50 hover:text-ink",
               )}
             >
               {id ? ROOM_LABELS[id] : "All projects"}
-              <span className={cn("text-[11px] tabular-nums", selected ? "text-ivory/70" : "text-stone")}>{count}</span>
+              <span className={cn("text-caption tabular-nums", selected ? "text-ivory/70" : "text-stone")}>{count}</span>
             </button>
           );
         })}

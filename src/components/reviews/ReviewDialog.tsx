@@ -106,7 +106,7 @@ function StarRating({ value, error, field }: { value: string; error?: string; fi
 
   return (
     <fieldset>
-      <legend className="mb-1.5 text-[13px] font-medium text-ink">Your rating</legend>
+      <legend className="mb-1.5 text-ui font-medium text-ink">Your rating</legend>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <div className="-ml-1 flex" onPointerLeave={() => setHover(null)}>
           {RATINGS.map((rating) => (
@@ -136,12 +136,12 @@ function StarRating({ value, error, field }: { value: string; error?: string; fi
             </label>
           ))}
         </div>
-        <span aria-hidden className="text-[13px] text-stone">
+        <span aria-hidden className="text-ui text-stone">
           {shown ? labelOf(RATINGS, shown) : "Choose 1 to 5 stars"}
         </span>
       </div>
       {error && (
-        <p id={errorId} className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[#8c3b2a]">
+        <p id={errorId} className="mt-1.5 flex items-center gap-1.5 text-note text-error">
           <AlertCircle aria-hidden strokeWidth={1.8} className="size-3.5 shrink-0" />
           {error}
         </p>
@@ -153,8 +153,8 @@ function StarRating({ value, error, field }: { value: string; error?: string; fi
 function SentView({ onClose }: { onClose: () => void }) {
   return (
     <div className="space-y-5" role="status">
-      <CheckCircle2 aria-hidden strokeWidth={1.3} className="size-10 text-[#4f6a46]" />
-      <p className="text-[14px] leading-relaxed text-stone">
+      <CheckCircle2 aria-hidden strokeWidth={1.3} className="size-10 text-success" />
+      <p className="text-body-sm leading-relaxed text-stone">
         Your email app should have opened with your review ready to send to{" "}
         <span className="font-semibold text-ink">{site.email}</span> — press send and it reaches the studio. Nothing opened? Write to us
         at that address.

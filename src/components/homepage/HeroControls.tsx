@@ -65,7 +65,7 @@ export function HeroControls({ swatches, fabric, onFabric, mode, onMode, layout,
             aria-label={label}
             onClick={() => onMode(id)}
             className={cn(
-              "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors duration-300",
+              "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-note font-semibold transition-colors duration-300",
               selected ? "bg-ivory text-ink shadow-[0_1px_2px_rgb(29_25_21/0.08)]" : "text-stone hover:text-ink",
             )}
           >
@@ -95,7 +95,7 @@ export function HeroControls({ swatches, fabric, onFabric, mode, onMode, layout,
     <div className={cn("w-[300px] rounded-card border border-white/60 bg-ivory/80 p-5 shadow-soft backdrop-blur-xl", className)}>
       <div className="flex items-center justify-between">
         <p className="eyebrow text-stone">Live preview</p>
-        <span className="flex items-center gap-2 text-[11px] font-medium text-stone">
+        <span className="flex items-center gap-2 text-caption font-medium text-stone">
           <span className="relative flex size-2">
             <span className="absolute inset-0 animate-pulse-ring rounded-full bg-oak" />
             <span className="relative size-2 rounded-full bg-oak" />
@@ -104,13 +104,13 @@ export function HeroControls({ swatches, fabric, onFabric, mode, onMode, layout,
         </span>
       </div>
       <div className="mt-5">
-        <p className="text-[13px] font-semibold text-ink">
+        <p className="text-ui font-semibold text-ink">
           Sorrento Sofa <span className="font-normal text-stone">· {swatches[fabric]?.name}</span>
         </p>
         <div className="mt-3">{swatchGroup}</div>
       </div>
       <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
-        <p className="text-[13px] font-semibold text-ink">Lighting</p>
+        <p className="text-ui font-semibold text-ink">Lighting</p>
         {modeGroup}
       </div>
     </div>

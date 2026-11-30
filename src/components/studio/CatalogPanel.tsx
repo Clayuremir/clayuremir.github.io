@@ -42,7 +42,7 @@ export function CatalogPanel() {
             aria-selected={category === c.id}
             onClick={() => setCategory(c.id)}
             className={cn(
-              "shrink-0 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors duration-300",
+              "shrink-0 rounded-full border px-3 py-1.5 text-note font-semibold transition-colors duration-300",
               category === c.id ? "border-ink bg-ink text-ivory" : "border-ink/12 text-ink/70 hover:border-ink/40 hover:text-ink",
             )}
           >
@@ -59,7 +59,7 @@ export function CatalogPanel() {
               aria-label={`Add ${item.name}, ${formatPrice(item.price)}`}
               className="group block w-full text-left"
             >
-              <span className="relative block aspect-square overflow-hidden rounded-card bg-[#f0eae1]">
+              <span className="relative block aspect-square overflow-hidden rounded-card bg-photo">
                 <Image
                   src={productRender(item.modelId)}
                   alt=""
@@ -71,8 +71,8 @@ export function CatalogPanel() {
                   <Plus aria-hidden strokeWidth={2} className="size-4" />
                 </span>
               </span>
-              <span className="mt-2 block text-[13px] font-semibold leading-snug text-ink">{item.name}</span>
-              <span className="block text-[11.5px] tabular-nums text-stone">
+              <span className="mt-2 block text-ui font-semibold leading-snug text-ink">{item.name}</span>
+              <span className="block text-caption tabular-nums text-stone">
                 {formatPrice(item.price)} · {item.dimensions.w}×{item.dimensions.d} cm
               </span>
             </button>

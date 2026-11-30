@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid gap-14 border-b border-ivory/10 pb-16 md:pb-20 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo tone="light" />
-            <p className="mt-6 max-w-sm font-display text-3xl leading-tight text-ivory/90 md:text-[34px]">{site.tagline}</p>
+            <p className="mt-6 max-w-sm font-display text-3xl leading-tight text-ivory/90 md:text-figure">{site.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/studio" variant="light" arrow>
                 Start designing
@@ -29,7 +29,7 @@ export function Footer() {
                 <ul className="mt-5 space-y-3">
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <Link href={link.href} className="link-underline pb-0.5 text-[15px] text-ivory/80 transition-colors hover:text-ivory">
+                      <Link href={link.href} className="link-underline pb-0.5 text-body text-ivory/80 transition-colors hover:text-ivory">
                         {link.label}
                       </Link>
                     </li>
@@ -39,7 +39,7 @@ export function Footer() {
             ))}
             <div className="col-span-2 sm:col-span-1">
               <p className="eyebrow text-oat/70">Studio</p>
-              <address className="mt-5 space-y-3 text-[15px] not-italic text-ivory/80">
+              <address className="mt-5 space-y-3 text-body not-italic text-ivory/80">
                 <p>
                   {site.address[0]}
                   <br />
@@ -61,7 +61,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 py-8 text-[13px] text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 py-8 text-ui text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {2026} DreamRoom 3D. Portfolio demonstration build.</p>
           <a href="#main" className="link-underline self-start pb-0.5 hover:text-ivory sm:self-auto">
             Back to top ↑

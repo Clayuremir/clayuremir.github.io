@@ -9,7 +9,7 @@ export default function NotFound() {
       <h1 className="mt-5 font-display text-display-lg text-ink">
         This room <em className="text-walnut">doesn&rsquo;t exist</em> — yet.
       </h1>
-      <p className="mt-6 max-w-md text-[17px] leading-relaxed text-stone">
+      <p className="mt-6 max-w-md text-lead leading-relaxed text-stone">
         The page you were looking for has moved or was never built. Let&rsquo;s take you somewhere comfortable.
       </p>
       <div className="mt-10 flex flex-wrap justify-center gap-3">

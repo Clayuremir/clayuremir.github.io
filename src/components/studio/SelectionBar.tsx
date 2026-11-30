@@ -35,12 +35,12 @@ export function SelectionBar({ className, compact = false }: { className?: strin
         <span
           className={cn(
             "block truncate font-semibold leading-tight text-ink",
-            compact ? "max-w-[96px] text-[12px]" : "max-w-[220px] text-[13px]",
+            compact ? "max-w-[96px] text-note" : "max-w-[220px] text-ui",
           )}
         >
           {product.name}
         </span>
-        {!compact && <span className="block text-[11px] tabular-nums leading-tight text-stone">{formatPrice(product.price)}</span>}
+        {!compact && <span className="block text-caption tabular-nums leading-tight text-stone">{formatPrice(product.price)}</span>}
       </span>
       {!item.wall && (
         <>
@@ -55,7 +55,7 @@ export function SelectionBar({ className, compact = false }: { className?: strin
       <button type="button" className={button} onClick={() => duplicateItem(item.uid)} aria-label="Duplicate" title="Duplicate (Ctrl+D)">
         <Copy aria-hidden strokeWidth={1.6} className="size-4" />
       </button>
-      <button type="button" className={cn(button, "text-[#8c3b2a]")} onClick={() => removeItem(item.uid)} aria-label="Remove" title="Remove (Delete)">
+      <button type="button" className={cn(button, "text-error")} onClick={() => removeItem(item.uid)} aria-label="Remove" title="Remove (Delete)">
         <Trash2 aria-hidden strokeWidth={1.6} className="size-4" />
       </button>
       {compact && (

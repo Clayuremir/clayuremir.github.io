@@ -24,7 +24,7 @@ function Dimension({ from, to, tickAxis, label }: { from: V3; to: V3; tickAxis: 
       <Line points={tick(from, 1)} color="#1d1915" lineWidth={1.4} />
       <Line points={tick(to, 1)} color="#1d1915" lineWidth={1.4} />
       <Html position={mid} center zIndexRange={[20, 0]} pointerEvents="none">
-        <span className="pointer-events-none block w-max rounded-full bg-ink px-2.5 py-1 font-sans text-[11px] font-semibold tabular-nums text-ivory">
+        <span className="pointer-events-none block w-max rounded-full bg-ink px-2.5 py-1 font-sans text-caption font-semibold tabular-nums text-ivory">
           {label}
         </span>
       </Html>

@@ -38,11 +38,15 @@ export function Testimonials() {
   const go = (step: number) => show((index + step + count) % count);
 
   return (
-    <section aria-labelledby="stories-title" className="bg-ivory py-24 md:py-36">
+    <section aria-labelledby="stories-title" className="bg-ivory py-section md:py-section-lg">
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col justify-between gap-10 lg:col-span-4">
           <div>
-            <SectionHeading eyebrow="Client stories" title={<span id="stories-title">Heard in the rooms we designed.</span>} />
+            <SectionHeading
+              eyebrow="Client stories"
+              title={<span id="stories-title">Heard in the rooms we designed.</span>}
+              description="Sample stories for now: DreamRoom 3D is a demo studio, so these clients are made up. Real reviews will replace them as they come in."
+            />
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Button
                 variant="secondary"
@@ -59,7 +63,7 @@ export function Testimonials() {
                   href={site.reviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-underline inline-flex items-center gap-1.5 pb-0.5 text-[13px] font-semibold text-ink"
+                  className="link-underline inline-flex items-center gap-1.5 pb-0.5 text-ui font-semibold text-ink"
                 >
                   Read all reviews
                   <ArrowUpRight aria-hidden strokeWidth={1.6} className="size-4" />
@@ -94,7 +98,7 @@ export function Testimonials() {
         </div>
 
         <div className="lg:col-span-7 lg:col-start-6">
-          <span aria-hidden className="block font-display text-[120px] leading-[0.6] text-oak/40">
+          <span aria-hidden className="block font-display text-ornament leading-[0.6] text-oak/40">
             &ldquo;
           </span>
           <div aria-live="polite" className="relative mt-2 min-h-[300px] sm:min-h-[260px] md:min-h-[240px]">

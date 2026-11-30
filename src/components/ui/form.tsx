@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils/cn";
  */
 
 const control =
-  "w-full rounded-[3px] border bg-ivory px-3.5 text-[14px] text-ink outline-none transition-colors placeholder:text-stone/70 focus:border-ink";
+  "w-full rounded-field border bg-ivory px-3.5 text-body-sm text-ink outline-none transition-colors placeholder:text-stone/70 focus:border-ink";
 
 interface FieldShellProps {
   id: string;
@@ -25,19 +25,19 @@ interface FieldShellProps {
 function FieldShell({ id, label, optional, hint, error, children, className }: FieldShellProps) {
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={id} className="flex items-baseline justify-between text-[13px] font-medium text-ink">
+      <label htmlFor={id} className="flex items-baseline justify-between text-ui font-medium text-ink">
         {label}
-        {optional && <span className="text-[11px] font-normal text-stone">Optional</span>}
+        {optional && <span className="text-caption font-normal text-stone">Optional</span>}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="flex items-center gap-1.5 text-[12px] text-[#8c3b2a]">
+        <p id={`${id}-error`} className="flex items-center gap-1.5 text-note text-error">
           <AlertCircle aria-hidden strokeWidth={1.8} className="size-3.5 shrink-0" />
           {error}
         </p>
       ) : (
         hint && (
-          <p id={`${id}-hint`} className="text-[12px] text-stone">
+          <p id={`${id}-hint`} className="text-note text-stone">
             {hint}
           </p>
         )
@@ -65,7 +65,7 @@ export function TextField({ label, optional, hint, error, className, ...input }:
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
-        className={cn(control, "h-11", error ? "border-[#8c3b2a]" : "border-ink/15")}
+        className={cn(control, "h-11", error ? "border-error" : "border-ink/15")}
         {...input}
       />
     </FieldShell>
@@ -81,7 +81,7 @@ export function TextAreaField({ label, optional, hint, error, className, ...inpu
         rows={4}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
-        className={cn(control, "resize-y py-3 leading-relaxed", error ? "border-[#8c3b2a]" : "border-ink/15")}
+        className={cn(control, "resize-y py-3 leading-relaxed", error ? "border-error" : "border-ink/15")}
         {...input}
       />
     </FieldShell>
@@ -105,7 +105,7 @@ export function SelectField({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
-        className={cn(control, "h-11 cursor-pointer appearance-none bg-[length:16px] bg-[right_0.9rem_center] bg-no-repeat pr-10", error ? "border-[#8c3b2a]" : "border-ink/15")}
+        className={cn(control, "h-11 cursor-pointer appearance-none bg-[length:16px] bg-[right_0.9rem_center] bg-no-repeat pr-10", error ? "border-error" : "border-ink/15")}
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a7067' stroke-width='1.6'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
@@ -131,7 +131,7 @@ export function CheckboxField({ label, error, className, ...input }: Omit<FieldP
   const id = useId();
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-stone">
+      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-ui leading-relaxed text-stone">
         <input
           id={id}
           type="checkbox"
@@ -143,7 +143,7 @@ export function CheckboxField({ label, error, className, ...input }: Omit<FieldP
         <span>{label}</span>
       </label>
       {error && (
-        <p id={`${id}-error`} className="flex items-center gap-1.5 pl-7 text-[12px] text-[#8c3b2a]">
+        <p id={`${id}-error`} className="flex items-center gap-1.5 pl-7 text-note text-error">
           <AlertCircle aria-hidden strokeWidth={1.8} className="size-3.5 shrink-0" />
           {error}
         </p>
@@ -171,9 +171,9 @@ export function FormAlert({ tone, children }: { tone: "error" | "success" | "inf
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "flex items-start gap-2.5 rounded-[3px] border px-3.5 py-3 text-[13px] leading-relaxed",
-        tone === "error" && "border-[#8c3b2a]/30 bg-[#8c3b2a]/[0.06] text-[#6e2e21]",
-        tone === "success" && "border-[#4f6a46]/30 bg-[#4f6a46]/[0.07] text-[#3c5236]",
+        "flex items-start gap-2.5 rounded-field border px-3.5 py-3 text-ui leading-relaxed",
+        tone === "error" && "border-error/30 bg-error/6 text-error-deep",
+        tone === "success" && "border-success/30 bg-success/7.000000000000001 text-success-deep",
         tone === "info" && "border-line bg-linen text-stone",
       )}
     >

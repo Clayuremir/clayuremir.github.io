@@ -59,7 +59,7 @@ export function NewDesignDialog() {
             aria-selected={shown === id}
             onClick={() => setRoom(id)}
             className={cn(
-              "shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors",
+              "shrink-0 rounded-full border px-3.5 py-1.5 text-note font-semibold transition-colors",
               shown === id ? "border-ink bg-ink text-ivory" : "border-ink/12 text-ink/70 hover:border-ink/40 hover:text-ink",
             )}
           >
@@ -81,10 +81,10 @@ export function NewDesignDialog() {
                 />
               </span>
               <span className="mt-2.5 flex items-baseline justify-between gap-2">
-                <span className="text-[14px] font-semibold text-ink">{template.name}</span>
-                <span className="shrink-0 text-[12px] tabular-nums text-stone">{formatPrice(computeBudget(template.design).total)}</span>
+                <span className="text-body-sm font-semibold text-ink">{template.name}</span>
+                <span className="shrink-0 text-note tabular-nums text-stone">{formatPrice(computeBudget(template.design).total)}</span>
               </span>
-              <span className="mt-0.5 block text-[12px] leading-relaxed text-stone">{template.summary}</span>
+              <span className="mt-0.5 block text-note leading-relaxed text-stone">{template.summary}</span>
             </button>
           </li>
         ))}
@@ -93,8 +93,8 @@ export function NewDesignDialog() {
             <span className="grid aspect-[3/2] place-items-center rounded-card border border-dashed border-ink/20 bg-linen text-stone transition-colors group-hover:border-ink/50 group-hover:text-ink">
               <Square aria-hidden strokeWidth={1.3} className="size-8" />
             </span>
-            <span className="mt-2.5 block text-[14px] font-semibold text-ink">Empty {ROOM_LABELS[shown].toLowerCase()}</span>
-            <span className="mt-0.5 block text-[12px] leading-relaxed text-stone">Same size as now, no furniture, default finishes.</span>
+            <span className="mt-2.5 block text-body-sm font-semibold text-ink">Empty {ROOM_LABELS[shown].toLowerCase()}</span>
+            <span className="mt-0.5 block text-note leading-relaxed text-stone">Same size as now, no furniture, default finishes.</span>
           </button>
         </li>
       </ul>

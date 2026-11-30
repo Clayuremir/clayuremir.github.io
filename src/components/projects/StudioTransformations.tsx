@@ -31,7 +31,7 @@ export function StudioTransformations() {
               aria-selected={template.id === active.id}
               onClick={() => setActive(template)}
               className={cn(
-                "h-9 shrink-0 rounded-full border px-4 text-[13px] font-semibold transition-colors",
+                "h-9 shrink-0 rounded-full border px-4 text-ui font-semibold transition-colors",
                 template.id === active.id ? "border-ivory bg-ivory text-ink" : "border-ivory/20 text-ivory/75 hover:border-ivory/60 hover:text-ivory",
               )}
             >
@@ -49,8 +49,8 @@ export function StudioTransformations() {
       <div className="lg:col-span-4 lg:pt-14">
         <p className="eyebrow text-oat">{ROOM_LABELS[active.room]}</p>
         <h3 className="mt-3 font-display text-4xl leading-tight">{active.name}</h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-ivory/70">{active.summary}</p>
-        <ul className="mt-6 divide-y divide-ivory/10 border-y border-ivory/10 text-[14px]">
+        <p className="mt-3 text-body leading-relaxed text-ivory/70">{active.summary}</p>
+        <ul className="mt-6 divide-y divide-ivory/10 border-y border-ivory/10 text-body-sm">
           {lines.map((line) => (
             <li key={line.furnitureId} className="flex items-baseline justify-between gap-4 py-2.5">
               <span>
@@ -61,7 +61,7 @@ export function StudioTransformations() {
             </li>
           ))}
         </ul>
-        <p className="mt-2 flex justify-between text-[13px] text-ivory/60">
+        <p className="mt-2 flex justify-between text-ui text-ivory/60">
           <span>Floor, walls, delivery</span>
           <span className="tabular-nums">{formatPrice(budget.total - budget.furniture.subtotal)}</span>
         </p>

@@ -12,7 +12,7 @@ declare global {
 
 export function ProductRig({ modelId, color, wall }: { modelId: string; color: string; wall: boolean }) {
   return (
-    <div className="fixed inset-0 bg-[#f0eae1]">
+    <div className="fixed inset-0 bg-photo">
       <ProductStage
         modelId={modelId}
         color={color}

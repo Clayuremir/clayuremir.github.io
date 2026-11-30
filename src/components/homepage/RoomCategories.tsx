@@ -11,7 +11,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function RoomCategories() {
   return (
-    <section aria-labelledby="rooms-title" className="bg-ivory py-24 md:py-36">
+    <section aria-labelledby="rooms-title" className="bg-ivory py-section md:py-section-lg">
       <Container>
         <Reveal>
           <SectionHeading
@@ -47,17 +47,17 @@ export function RoomCategories() {
                     className="object-cover transition-transform duration-[1400ms] ease-luxe group-hover:scale-[1.045]"
                   />
                 </div>
-                <span className="eyebrow absolute left-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-[10px] text-ink backdrop-blur-sm">
+                <span className="eyebrow absolute left-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-tiny text-ink backdrop-blur-sm">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </Link>
               <div className="mt-6 flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-[30px] leading-none text-ink">{room.name}</h3>
+                <h3 className="font-display text-title-lg leading-none text-ink">{room.name}</h3>
                 <span className="text-xs font-medium text-stone">{templatesFor(room.id).length} starter layouts</span>
               </div>
               <p className="mt-1.5 text-sm italic text-walnut">{room.tagline}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-stone">{room.description}</p>
-              <p className="mt-4 text-[13px] text-stone">
+              <p className="mt-3 text-body leading-relaxed text-stone">{room.description}</p>
+              <p className="mt-4 text-ui text-stone">
                 Typical budget{" "}
                 <span className="font-semibold text-ink">
                   {formatPrice(room.typicalBudget[0])}–{formatPrice(room.typicalBudget[1])}

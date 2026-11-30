@@ -46,22 +46,22 @@ export function Inspector({ item, product }: { item: LayoutItem; product: Furnit
         <button
           type="button"
           onClick={() => select(null)}
-          className="flex h-9 items-center gap-2 rounded-full px-2.5 text-[13px] font-semibold text-ink transition-colors hover:bg-sand"
+          className="flex h-9 items-center gap-2 rounded-full px-2.5 text-ui font-semibold text-ink transition-colors hover:bg-sand"
         >
           <ArrowLeft aria-hidden strokeWidth={1.6} className="size-4" />
           Done
         </button>
-        <span className="eyebrow pr-2 text-[10px] text-stone">Selected</span>
+        <span className="eyebrow pr-2 text-tiny text-stone">Selected</span>
       </div>
 
       <div className="flex gap-4 px-5 pb-5 pt-5">
-        <div className="relative size-20 shrink-0 overflow-hidden rounded-card bg-[#f0eae1]">
+        <div className="relative size-20 shrink-0 overflow-hidden rounded-card bg-photo">
           <Image src={productRender(product.modelId)} alt="" fill sizes="80px" className="object-cover" />
         </div>
         <div className="min-w-0">
-          <p className="eyebrow text-[10px] text-oak">{product.collection} collection</p>
-          <h2 className="mt-1 font-display text-[26px] leading-none text-ink">{product.name}</h2>
-          <p className="mt-2 text-[13px] tabular-nums text-stone">
+          <p className="eyebrow text-tiny text-oak">{product.collection} collection</p>
+          <h2 className="mt-1 font-display text-title leading-none text-ink">{product.name}</h2>
+          <p className="mt-2 text-ui tabular-nums text-stone">
             <span className="font-semibold text-ink">{formatPrice(product.price)}</span> · {Math.round(size.w * 100)} ×{" "}
             {Math.round(size.d * 100)} × {Math.round(size.h * 100)} cm
           </p>
@@ -108,7 +108,7 @@ export function Inspector({ item, product }: { item: LayoutItem; product: Furnit
 
       {item.wall ? (
         <PanelSection title="Placement">
-          <p className="mb-2 text-[13px] font-medium text-ink">Wall</p>
+          <p className="mb-2 text-ui font-medium text-ink">Wall</p>
           <Segmented label="Wall" value={item.wall} options={walls} onChange={(wall) => setWall(item.uid, wall)} />
           <div className="mt-5">
             <RangeField
@@ -129,21 +129,21 @@ export function Inspector({ item, product }: { item: LayoutItem; product: Furnit
             <button
               type="button"
               onClick={() => rotateBy(item.uid, Math.PI / 12)}
-              className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-ink/12 text-[12.5px] font-semibold transition-colors hover:border-ink"
+              className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-ink/12 text-note font-semibold transition-colors hover:border-ink"
             >
               <RotateCcw aria-hidden strokeWidth={1.6} className="size-4" /> 15°
             </button>
             <button
               type="button"
               onClick={() => rotateBy(item.uid, -Math.PI / 12)}
-              className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-ink/12 text-[12.5px] font-semibold transition-colors hover:border-ink"
+              className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-ink/12 text-note font-semibold transition-colors hover:border-ink"
             >
               <RotateCw aria-hidden strokeWidth={1.6} className="size-4" /> 15°
             </button>
             <button
               type="button"
               onClick={() => rotateBy(item.uid, -Math.PI / 2)}
-              className="h-10 rounded-full border border-ink/12 text-[12.5px] font-semibold transition-colors hover:border-ink"
+              className="h-10 rounded-full border border-ink/12 text-note font-semibold transition-colors hover:border-ink"
             >
               Turn 90°
             </button>
@@ -171,26 +171,26 @@ export function Inspector({ item, product }: { item: LayoutItem; product: Furnit
         <button
           type="button"
           onClick={() => focusItem(item.uid)}
-          className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-ink/12 text-[12.5px] font-semibold transition-colors hover:border-ink"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-ink/12 text-note font-semibold transition-colors hover:border-ink"
         >
           <Crosshair aria-hidden strokeWidth={1.6} className="size-4" /> Focus
         </button>
         <button
           type="button"
           onClick={() => duplicateItem(item.uid)}
-          className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-ink/12 text-[12.5px] font-semibold transition-colors hover:border-ink"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-ink/12 text-note font-semibold transition-colors hover:border-ink"
         >
           <Copy aria-hidden strokeWidth={1.6} className="size-4" /> Duplicate
         </button>
         <button
           type="button"
           onClick={() => removeItem(item.uid)}
-          className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-[#8c3b2a] text-[12.5px] font-semibold text-ivory transition-colors hover:bg-[#73301f]"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-error text-note font-semibold text-ivory transition-colors hover:bg-error-deep"
         >
           <Trash2 aria-hidden strokeWidth={1.6} className="size-4" /> Remove
         </button>
       </div>
-      <p className="px-5 pb-6 text-[11.5px] leading-relaxed text-stone">
+      <p className="px-5 pb-6 text-caption leading-relaxed text-stone">
         Shortcuts: arrows nudge · R rotate · Delete remove · Esc deselect
       </p>
     </div>

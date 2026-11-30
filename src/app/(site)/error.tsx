@@ -15,7 +15,7 @@ export default function SiteError({ error, retry }: { error: unknown; retry: () 
       <Container className="max-w-2xl">
         <p className="eyebrow text-oak">Something went wrong</p>
         <h1 className="mt-5 font-display text-display-lg text-ink">This page didn&rsquo;t load properly.</h1>
-        <p className="mt-6 text-[17px] leading-relaxed text-stone">
+        <p className="mt-6 text-lead leading-relaxed text-stone">
           It&rsquo;s on our side, not yours. Try again — or head to the 3D studio, where your design is saved on this device.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">

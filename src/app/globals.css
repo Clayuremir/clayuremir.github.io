@@ -4,19 +4,34 @@
 /* ─────────────────────────────────────────────────────────────
    DreamRoom 3D — design tokens
    Warm gallery palette: ivory paper, oak, linen, quiet bronze.
+   Every colour, text size and layout measure in the components
+   comes from a name here (Tailwind turns each into utilities:
+   --color-oak → text-oak, --text-ui → text-ui, --spacing-section
+   → py-section…), so a change here changes it everywhere.
    ───────────────────────────────────────────────────────────── */
 @theme {
+  /* Colour: surfaces */
   --color-ivory: #faf7f2;
   --color-linen: #f3ede4;
   --color-sand: #e8dfd2;
   --color-oat: #d6c7b1;
   --color-line: #e4dbce;
+  --color-photo: #f0eae1; /* behind product photos */
+  --color-viewport: #ebe4d9; /* behind the 3D studio view */
+  /* Colour: text and accents */
   --color-oak: #846445; /* darkened from #a27b55 for WCAG AA text contrast on ivory + linen */
   --color-walnut: #6b4e3b;
   --color-stone: #736961; /* darkened from #7a7067 for WCAG AA on linen */
   --color-ink: #1d1915;
   --color-charcoal: #26211c;
+  /* Colour: status */
+  --color-error: #8c3b2a;
+  --color-error-deep: #6e2e21;
+  --color-success: #4f6a46;
+  --color-success-deep: #3c5236;
+  --color-success-soft: #5f7a55;
 
+  /* Type: display headings (Instrument Serif), fluid */
   --text-display-xl: clamp(3.1rem, 7.4vw, 7.25rem);
   --text-display-xl--line-height: 0.94;
   --text-display-xl--letter-spacing: -0.02em;
@@ -28,6 +43,40 @@
   --text-display-md--letter-spacing: -0.01em;
   --text-display-sm: clamp(1.5rem, 2.2vw, 1.875rem);
   --text-display-sm--line-height: 1.15;
+  --text-quote: clamp(1.6rem, 2.8vw, 2.6rem); /* testimonial quotes */
+  --text-quote--line-height: 1.18;
+  /* Type: titles and figures (Instrument Serif), below the display sizes */
+  --text-title-xs: 1.1875rem; /* 19px */
+  --text-title-sm: 1.375rem; /* 22px */
+  --text-title: 1.625rem; /* 26px: card and step titles */
+  --text-title-lg: 1.875rem; /* 30px */
+  --text-title-xl: 2.5rem; /* 40px: mobile menu */
+  --text-figure: 2.125rem; /* 34px: prices */
+  --text-figure-lg: 3.25rem; /* 52px: the studio's estimate */
+  --text-ornament: 7.5rem; /* 120px: the testimonial quote mark */
+  /* Type: interface text (Manrope). Size only: line height comes from leading-* or the parent. */
+  --text-micro: 0.59375rem; /* 9.5px: badges */
+  --text-tiny: 0.625rem; /* 10px: small eyebrows */
+  --text-caption: 0.71875rem; /* 11.5px: captions, tags */
+  --text-note: 0.78125rem; /* 12.5px: hints, errors, fine print */
+  --text-ui: 0.8125rem; /* 13px: controls, links, labels */
+  --text-body-sm: 0.875rem; /* 14px */
+  --text-body: 0.9375rem; /* 15px: body copy */
+  --text-lead: 1.0625rem; /* 17px: lead paragraphs */
+
+  /* Layout */
+  --container-page: 1400px; /* page width, gutters included */
+  --container-content: 1320px; /* page width inside the gutters */
+  --spacing-gutter: 1.25rem; /* page side padding on phones… */
+  --spacing-gutter-lg: 2.5rem; /* …and from tablets up */
+  --spacing-header: 4rem; /* fixed header height on phones… */
+  --spacing-header-lg: 4.75rem; /* …and from tablets up */
+  --spacing-section: 6rem; /* above/below homepage sections… */
+  --spacing-section-lg: 9rem; /* …from tablets up */
+  --spacing-block: 5rem; /* above/below inner-page sections… */
+  --spacing-block-lg: 7rem;
+  --spacing-band: 4rem; /* tighter bands (contact, projects)… */
+  --spacing-band-lg: 6rem;
 
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -35,6 +84,7 @@
   --shadow-lift: 0 1px 2px rgb(29 25 21 / 0.05), 0 28px 60px -24px rgb(29 25 21 / 0.28);
 
   --radius-card: 4px;
+  --radius-field: 3px; /* inputs and small controls */
 
   --animate-rise: rise 1.1s var(--ease-luxe) both;
   --animate-fade: fade 1.2s var(--ease-luxe) both;

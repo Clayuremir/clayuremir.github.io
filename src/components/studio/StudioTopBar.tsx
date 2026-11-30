@@ -46,8 +46,8 @@ function EstimateChip() {
       title="Open the budget"
       className="hidden h-10 items-center gap-2 rounded-full border border-ink/12 px-3.5 text-left transition-colors hover:border-ink md:flex"
     >
-      <span className="eyebrow text-[9.5px] text-stone">Estimate</span>
-      <span className="font-display text-[19px] leading-none tabular-nums text-ink">{formatPrice(total)}</span>
+      <span className="eyebrow text-micro text-stone">Estimate</span>
+      <span className="font-display text-title-xs leading-none tabular-nums text-ink">{formatPrice(total)}</span>
     </button>
   );
 }
@@ -114,7 +114,7 @@ function MoreMenu({ announce, extras }: { announce: (message: string) => void; e
   ];
 
   const itemClass =
-    "flex w-full items-center gap-3 rounded-[3px] px-3 py-2.5 text-left text-[13px] font-medium text-ink transition-colors hover:bg-sand";
+    "flex w-full items-center gap-3 rounded-field px-3 py-2.5 text-left text-ui font-medium text-ink transition-colors hover:bg-sand";
 
   return (
     <div ref={root} className="relative">
@@ -178,10 +178,10 @@ function MoreMenu({ announce, extras }: { announce: (message: string) => void; e
 /** The design autosaves on this device after every change. */
 function SaveStatus() {
   const saveState = useStudioStore((state) => state.saveState);
-  if (saveState === "unavailable") return <span className="hidden shrink-0 text-[#8c3b2a] md:inline">· Not saved (storage blocked)</span>;
+  if (saveState === "unavailable") return <span className="hidden shrink-0 text-error md:inline">· Not saved (storage blocked)</span>;
   if (saveState !== "saved") return null;
   return (
-    <span className="hidden shrink-0 items-center gap-1 text-[#4f6a46] md:flex">
+    <span className="hidden shrink-0 items-center gap-1 text-success md:flex">
       · <Check aria-hidden strokeWidth={2} className="size-3" /> Saved on this device
     </span>
   );
@@ -240,7 +240,7 @@ export function StudioTopBar() {
       >
         <ArrowLeft aria-hidden strokeWidth={1.6} className="size-[18px]" />
       </Link>
-      <Logo className="hidden shrink-0 lg:inline-flex [&>span:first-child]:text-[21px]" />
+      <Logo className="hidden shrink-0 lg:inline-flex [&>span:first-child]:text-title-sm" />
       <span aria-hidden className="mx-1 hidden h-6 w-px bg-line lg:block" />
 
       <div className="min-w-0 flex-1">
@@ -250,9 +250,9 @@ export function StudioTopBar() {
           maxLength={60}
           onChange={(event) => setProjectName(event.target.value)}
           onBlur={(event) => !event.target.value.trim() && setProjectName(DEFAULT_PROJECT_NAME)}
-          className="w-full max-w-[320px] truncate rounded-sm bg-transparent font-display text-[19px] leading-tight text-ink outline-none transition-colors hover:bg-sand/50 focus:bg-sand/60 md:text-[21px]"
+          className="w-full max-w-[320px] truncate rounded-sm bg-transparent font-display text-title-xs leading-tight text-ink outline-none transition-colors hover:bg-sand/50 focus:bg-sand/60 md:text-title-sm"
         />
-        <p className="flex items-center gap-1.5 truncate text-[11px] tabular-nums text-stone">
+        <p className="flex items-center gap-1.5 truncate text-caption tabular-nums text-stone">
           <span className="truncate">
             {roomSummary(room)}
           </span>
@@ -285,7 +285,7 @@ export function StudioTopBar() {
         onClick={openQuote}
         title="Request a quotation for this design"
         aria-label={phone ? "Get a quote" : undefined}
-        className="ml-0.5 flex h-10 shrink-0 items-center gap-2 rounded-full bg-ink px-3 text-[13px] font-semibold text-ivory transition-colors hover:bg-walnut sm:px-4"
+        className="ml-0.5 flex h-10 shrink-0 items-center gap-2 rounded-full bg-ink px-3 text-ui font-semibold text-ivory transition-colors hover:bg-walnut sm:px-4"
       >
         <ReceiptText aria-hidden strokeWidth={1.7} className="size-4" />
         <span className="hidden sm:inline">Get a quote</span>

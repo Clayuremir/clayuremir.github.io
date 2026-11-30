@@ -68,7 +68,7 @@ export function CompareSlider({ before, after }: { before: Img; after: Img }) {
 
       <span
         className={cn(
-          "eyebrow pointer-events-none absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1.5 text-[10px] text-ivory backdrop-blur-sm transition-opacity duration-300",
+          "eyebrow pointer-events-none absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1.5 text-tiny text-ivory backdrop-blur-sm transition-opacity duration-300",
           position < 14 && "opacity-0",
         )}
       >
@@ -76,7 +76,7 @@ export function CompareSlider({ before, after }: { before: Img; after: Img }) {
       </span>
       <span
         className={cn(
-          "eyebrow pointer-events-none absolute right-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-[10px] text-ink backdrop-blur-sm transition-opacity duration-300",
+          "eyebrow pointer-events-none absolute right-4 top-4 rounded-full bg-ivory/85 px-3 py-1.5 text-tiny text-ink backdrop-blur-sm transition-opacity duration-300",
           position > 86 && "opacity-0",
         )}
       >

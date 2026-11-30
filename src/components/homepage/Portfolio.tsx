@@ -21,7 +21,7 @@ const roomName = (id: string) => rooms.find((room) => room.id === id)?.name ?? i
 
 export function Portfolio() {
   return (
-    <section aria-labelledby="portfolio-title" className="border-t border-line bg-ivory py-24 md:py-36">
+    <section aria-labelledby="portfolio-title" className="border-t border-line bg-ivory py-section md:py-section-lg">
       <Container>
         <Reveal>
           <SectionHeading
@@ -68,8 +68,8 @@ export function Portfolio() {
                   </div>
                 </Link>
                 <div className="mt-5 flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-[26px] leading-none text-ink">{project.title}</h3>
-                  <span className="eyebrow shrink-0 text-[10px] text-oak">{roomName(project.roomType)}</span>
+                  <h3 className="font-display text-title leading-none text-ink">{project.title}</h3>
+                  <span className="eyebrow shrink-0 text-tiny text-oak">{roomName(project.roomType)}</span>
                 </div>
                 <p className="mt-2 text-sm text-stone">
                   {project.location} · {project.style} · {project.areaSqm} m²

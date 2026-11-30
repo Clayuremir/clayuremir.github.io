@@ -16,10 +16,10 @@ export function Logo({ className, tone = "dark", onClick }: LogoProps) {
       aria-label="DreamRoom 3D — home"
       className={cn("group inline-flex items-start gap-1 leading-none", tone === "dark" ? "text-ink" : "text-ivory", className)}
     >
-      <span className="font-display text-[26px] tracking-[0.06em]">DREAMROOM</span>
+      <span className="font-display text-title tracking-[0.06em]">DREAMROOM</span>
       <span
         className={cn(
-          "mt-0.5 rounded-full border px-1.5 py-[3px] text-[9px] font-bold tracking-[0.12em] transition-colors duration-300",
+          "mt-0.5 rounded-full border px-1.5 py-[3px] text-micro font-bold tracking-[0.12em] transition-colors duration-300",
           tone === "dark" ? "border-ink/25 group-hover:border-oak group-hover:text-oak" : "border-ivory/30",
         )}
       >

@@ -29,7 +29,7 @@ export default function ContactPage() {
         }
         description="Book a free 30-minute consultation with one of our designers, or ask us anything."
       />
-      <section className="bg-ivory py-16 md:py-24">
+      <section className="bg-ivory py-band md:py-band-lg">
         <Container className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <div className="space-y-12">
             <div>
@@ -41,8 +41,8 @@ export default function ContactPage() {
                       {index + 1}
                     </span>
                     <div>
-                      <p className="text-[15px] font-semibold text-ink">{step.title}</p>
-                      <p className="mt-1 text-[14px] leading-relaxed text-stone">{step.body}</p>
+                      <p className="text-body font-semibold text-ink">{step.title}</p>
+                      <p className="mt-1 text-body-sm leading-relaxed text-stone">{step.body}</p>
                     </div>
                   </li>
                 ))}
@@ -51,7 +51,7 @@ export default function ContactPage() {
 
             <div>
               <h2 className="eyebrow text-stone">The studio</h2>
-              <ul className="mt-6 space-y-4 text-[15px] text-ink">
+              <ul className="mt-6 space-y-4 text-body text-ink">
                 <li className="flex items-start gap-3">
                   <Mail aria-hidden strokeWidth={1.5} className="mt-0.5 size-[18px] shrink-0 text-oak" />
                   <a href={`mailto:${site.email}`} className="link-underline pb-0.5">
@@ -83,7 +83,7 @@ export default function ContactPage() {
 
             <div className="rounded-card bg-linen p-6">
               <p className="font-display text-2xl leading-snug text-ink">Already designed your room?</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-stone">
+              <p className="mt-2 text-body-sm leading-relaxed text-stone">
                 Request a quote straight from the 3D studio — we receive the exact layout, finishes and estimate.
               </p>
               <Button href="/studio" variant="secondary" size="sm" arrow className="mt-5">
@@ -94,7 +94,7 @@ export default function ContactPage() {
 
           <div className="rounded-card border border-line bg-ivory p-6 shadow-soft md:p-10">
             <h2 className="font-display text-display-sm text-ink">Book a free consultation</h2>
-            <p className="mt-2 mb-8 text-[14px] text-stone">All fields are required unless marked optional.</p>
+            <p className="mt-2 mb-8 text-body-sm text-stone">All fields are required unless marked optional.</p>
             <ConsultationForm />
           </div>
         </Container>

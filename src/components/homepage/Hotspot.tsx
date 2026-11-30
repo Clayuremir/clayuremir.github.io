@@ -48,7 +48,7 @@ export function Hotspot({ item, ref, className }: HotspotProps) {
         >
           <p className="eyebrow text-oak">{item.collection}</p>
           <p className="mt-1 font-display text-xl leading-tight text-ink">{item.name}</p>
-          <p className="mt-1 text-[13px] text-stone">
+          <p className="mt-1 text-ui text-stone">
             <span className="font-semibold text-ink">{formatPrice(item.price)}</span> · {item.materials[0]}
           </p>
         </div>

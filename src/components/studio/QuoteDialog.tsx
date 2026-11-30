@@ -79,16 +79,16 @@ function QuoteFormView({ onSent }: { onSent: () => void }) {
 
   return (
     <form noValidate onSubmit={handleSubmit(submit)} className="relative space-y-5">
-      <div className="flex items-center justify-between gap-4 rounded-[3px] border border-line bg-linen px-4 py-3">
+      <div className="flex items-center justify-between gap-4 rounded-field border border-line bg-linen px-4 py-3">
         <div className="min-w-0">
-          <p className="truncate text-[14px] font-semibold text-ink">{projectName}</p>
-          <p className="truncate text-[12px] tabular-nums text-stone">
+          <p className="truncate text-body-sm font-semibold text-ink">{projectName}</p>
+          <p className="truncate text-note tabular-nums text-stone">
             {roomSummary(room)} · {budget.furniture.pieces} {budget.furniture.pieces === 1 ? "piece" : "pieces"}
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="eyebrow text-[9.5px] text-stone">Estimate</p>
-          <p className="font-display text-[22px] leading-none tabular-nums text-ink">{formatPrice(budget.total)}</p>
+          <p className="eyebrow text-micro text-stone">Estimate</p>
+          <p className="font-display text-title-sm leading-none tabular-nums text-ink">{formatPrice(budget.total)}</p>
         </div>
       </div>
 
@@ -133,7 +133,7 @@ function QuoteFormView({ onSent }: { onSent: () => void }) {
 function SentView({ onClose }: { onClose: () => void }) {
   return (
     <div className="space-y-5">
-      <p className="text-[14px] leading-relaxed text-stone">
+      <p className="text-body-sm leading-relaxed text-stone">
         Your email app should have opened with the request ready to send to <span className="font-semibold text-ink">{site.email}</span>.
         Attach the design file so we can open your exact room:
       </p>
@@ -146,7 +146,7 @@ function SentView({ onClose }: { onClose: () => void }) {
           Done
         </Button>
       </div>
-      <p className="text-[12px] leading-relaxed text-stone">Nothing opened? Write to {site.email} and attach the file.</p>
+      <p className="text-note leading-relaxed text-stone">Nothing opened? Write to {site.email} and attach the file.</p>
     </div>
   );
 }

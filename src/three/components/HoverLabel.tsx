@@ -37,7 +37,7 @@ export function HoverLabel({ objects }: { objects: Map<string, THREE.Object3D> }
 
   return (
     <Html position={anchor} center zIndexRange={[30, 0]} pointerEvents="none">
-      <div className="pointer-events-none w-max -translate-y-1/2 rounded-full border border-white/70 bg-ivory/90 px-3 py-1.5 font-sans text-[12px] font-semibold text-ink shadow-soft backdrop-blur-md">
+      <div className="pointer-events-none w-max -translate-y-1/2 rounded-full border border-white/70 bg-ivory/90 px-3 py-1.5 font-sans text-note font-semibold text-ink shadow-soft backdrop-blur-md">
         {product.name}
         <span className="ml-1.5 font-normal text-stone">· click to select</span>
       </div>

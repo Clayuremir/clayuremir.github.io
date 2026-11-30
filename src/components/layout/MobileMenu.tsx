@@ -79,7 +79,7 @@ export function MobileMenu({ open, onClose, isActive }: MobileMenuProps) {
                       >
                         <span
                           className={cn(
-                            "font-display text-[40px] leading-none transition-colors duration-300 sm:text-5xl",
+                            "font-display text-title-xl leading-none transition-colors duration-300 sm:text-5xl",
                             link.href !== "/" && isActive(link.href) ? "text-oak" : "text-ink group-hover:text-oak",
                           )}
                         >

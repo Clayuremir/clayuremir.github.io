@@ -36,7 +36,7 @@ export function RangeField({ label, value, min, max, step, unit = "m", decimals 
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-[13px] font-medium text-ink">
+        <label htmlFor={id} className="text-ui font-medium text-ink">
           {label}
         </label>
         <output htmlFor={id} className="font-display text-xl tabular-nums leading-none text-ink">
@@ -55,7 +55,7 @@ export function RangeField({ label, value, min, max, step, unit = "m", decimals 
         className="range-field h-6 w-full cursor-pointer appearance-none bg-transparent"
         style={{ ["--fill" as string]: `${percent}%` }}
       />
-      <div className="flex justify-between text-[11px] tabular-nums text-stone">
+      <div className="flex justify-between text-caption tabular-nums text-stone">
         <span>
           {min.toFixed(decimals)} {unit}
         </span>
@@ -90,7 +90,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, c
             aria-checked={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition-colors duration-300",
+              "rounded-full px-3 py-1.5 text-note font-semibold transition-colors duration-300",
               selected ? "bg-ivory text-ink shadow-[0_1px_2px_rgb(29_25_21/0.08)]" : "text-ink/75 hover:text-ink",
             )}
           >
@@ -109,7 +109,7 @@ export function Switch({ label, description, checked, onChange }: { label: strin
   return (
     <div className="flex items-start justify-between gap-4">
       <div>
-        <label htmlFor={id} className="text-[13px] font-medium text-ink">
+        <label htmlFor={id} className="text-ui font-medium text-ink">
           {label}
         </label>
         {description && <p className="mt-0.5 text-xs leading-relaxed text-stone">{description}</p>}

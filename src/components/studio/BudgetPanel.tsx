@@ -36,7 +36,7 @@ export function BudgetPanel() {
   return (
     <>
       <PanelSection title="Estimated total">
-        <p aria-live="polite" className="font-display text-[52px] leading-none tabular-nums text-ink">
+        <p aria-live="polite" className="font-display text-figure-lg leading-none tabular-nums text-ink">
           {formatPrice(total)}
         </p>
         <p className="mt-2 text-xs leading-relaxed text-stone">
@@ -52,7 +52,7 @@ export function BudgetPanel() {
             />
           ))}
         </div>
-        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-[12.5px]">
+        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-note">
           {SEGMENTS.map((segment) => (
             <div key={segment.key} className="flex items-center justify-between gap-2">
               <dt className="flex items-center gap-2 text-stone">
@@ -90,7 +90,7 @@ export function BudgetPanel() {
               className="h-10 w-full rounded-full border border-ink/15 bg-transparent pl-7 pr-3 text-sm tabular-nums text-ink outline-none transition-colors focus:border-ink"
             />
           </span>
-          <button type="submit" className="h-10 rounded-full bg-ink px-4 text-[12.5px] font-semibold text-ivory transition-colors hover:bg-walnut">
+          <button type="submit" className="h-10 rounded-full bg-ink px-4 text-note font-semibold text-ivory transition-colors hover:bg-walnut">
             Set
           </button>
           {target && (
@@ -100,7 +100,7 @@ export function BudgetPanel() {
                 setDraft("");
                 setBudgetTarget(null);
               }}
-              className="h-10 rounded-full px-3 text-[12.5px] font-semibold text-stone hover:text-ink"
+              className="h-10 rounded-full px-3 text-note font-semibold text-stone hover:text-ink"
             >
               Clear
             </button>
@@ -110,11 +110,11 @@ export function BudgetPanel() {
           <div className="mt-4">
             <div className="h-1.5 overflow-hidden rounded-full bg-sand" aria-hidden>
               <span
-                className={cn("block h-full rounded-full transition-[width] duration-500 ease-luxe", difference >= 0 ? "bg-[#5f7a55]" : "bg-[#8c3b2a]")}
+                className={cn("block h-full rounded-full transition-[width] duration-500 ease-luxe", difference >= 0 ? "bg-success-soft" : "bg-error")}
                 style={{ width: `${usage * 100}%` }}
               />
             </div>
-            <p className={cn("mt-2 text-[13px] font-semibold", difference >= 0 ? "text-[#4f6a46]" : "text-[#8c3b2a]")}>
+            <p className={cn("mt-2 text-ui font-semibold", difference >= 0 ? "text-success" : "text-error")}>
               {difference >= 0 ? `${formatPrice(difference)} under budget` : `${formatPrice(-difference)} over budget`}
             </p>
           </div>
@@ -124,13 +124,13 @@ export function BudgetPanel() {
       </PanelSection>
 
       <PanelSection title="Line items" aside={<span className="text-xs tabular-nums text-stone">{budget.furniture.pieces} pieces</span>}>
-        <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">Furniture</h3>
+        <h3 className="text-caption font-semibold uppercase tracking-[0.14em] text-stone">Furniture</h3>
         {budget.furniture.lines.length === 0 ? (
-          <p className="mt-2 text-[13px] text-stone">No furniture yet.</p>
+          <p className="mt-2 text-ui text-stone">No furniture yet.</p>
         ) : (
           <ul className="mt-2 divide-y divide-line">
             {budget.furniture.lines.map((line) => (
-              <li key={line.furnitureId} className="flex items-baseline justify-between gap-3 py-2 text-[13px]">
+              <li key={line.furnitureId} className="flex items-baseline justify-between gap-3 py-2 text-ui">
                 <span className="min-w-0 text-ink">
                   {line.name}
                   {line.qty > 1 && <span className="text-stone"> × {line.qty}</span>}
@@ -141,24 +141,24 @@ export function BudgetPanel() {
           </ul>
         )}
 
-        <h3 className="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">Finishes</h3>
+        <h3 className="mt-5 text-caption font-semibold uppercase tracking-[0.14em] text-stone">Finishes</h3>
         <ul className="mt-2 divide-y divide-line">
           {[budget.floor, ...budget.walls.lines].map((line) => (
-            <li key={line.key} className="flex items-baseline justify-between gap-3 py-2 text-[13px]">
+            <li key={line.key} className="flex items-baseline justify-between gap-3 py-2 text-ui">
               <span className="min-w-0">
                 <span className="block text-ink">{line.label}</span>
-                <span className="block text-[11.5px] tabular-nums text-stone">{line.detail}</span>
+                <span className="block text-caption tabular-nums text-stone">{line.detail}</span>
               </span>
               <span className="shrink-0 tabular-nums text-ink">{formatPrice(line.amount)}</span>
             </li>
           ))}
         </ul>
 
-        <h3 className="mt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">Services</h3>
-        <p className="mt-2 flex items-baseline justify-between gap-3 text-[13px]">
+        <h3 className="mt-5 text-caption font-semibold uppercase tracking-[0.14em] text-stone">Services</h3>
+        <p className="mt-2 flex items-baseline justify-between gap-3 text-ui">
           <span>
             <span className="block text-ink">Delivery &amp; assembly</span>
-            <span className="block text-[11.5px] text-stone">
+            <span className="block text-caption text-stone">
               {Math.round(DELIVERY_RATE * 100)}% of furniture, minimum {formatPrice(DELIVERY_MINIMUM)}
             </span>
           </span>
@@ -166,10 +166,10 @@ export function BudgetPanel() {
         </p>
 
         <p className="mt-5 flex items-baseline justify-between border-t border-ink/20 pt-4">
-          <span className="text-[13px] font-semibold text-ink">Total</span>
+          <span className="text-ui font-semibold text-ink">Total</span>
           <span className="font-display text-2xl tabular-nums text-ink">{formatPrice(budget.total)}</span>
         </p>
-        <p className="mt-3 text-[11.5px] leading-relaxed text-stone">
+        <p className="mt-3 text-caption leading-relaxed text-stone">
           Demo catalogue prices. Finishes are installed prices per m²; wall areas exclude the window and door.
         </p>
       </PanelSection>

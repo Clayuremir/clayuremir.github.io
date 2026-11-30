@@ -39,7 +39,7 @@ export function SectionHeading({
         </p>
         <Heading className={cn("font-display text-display-lg", tone === "dark" ? "text-ink" : "text-ivory")}>{title}</Heading>
         {description && (
-          <p className={cn("mt-6 max-w-xl text-[17px] leading-relaxed", tone === "dark" ? "text-stone" : "text-ivory/70", centered && "mx-auto")}>
+          <p className={cn("mt-6 max-w-xl text-lead leading-relaxed", tone === "dark" ? "text-stone" : "text-ivory/70", centered && "mx-auto")}>
             {description}
           </p>
         )}

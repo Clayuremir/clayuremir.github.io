@@ -34,7 +34,7 @@ export function TemplateRig({ id, before = false }: { id: string; before?: boole
   }, [id, before]);
 
   return (
-    <div className="fixed inset-0 bg-[#ebe4d9]">
+    <div className="fixed inset-0 bg-viewport">
       {loaded && (
         <StudioScene
           tier="high"

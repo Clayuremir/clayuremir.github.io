@@ -14,8 +14,8 @@ const details = [
 /** Homepage close: the consultation pitch beside the booking form itself. */
 export function ConsultationCTA() {
   return (
-    <section id="book" aria-labelledby="consult-title" className="scroll-mt-24 bg-ivory px-5 pb-24 md:px-10 md:pb-36">
-      <Reveal className="mx-auto grid max-w-[1320px] overflow-hidden rounded-card bg-charcoal text-ivory lg:grid-cols-2">
+    <section id="book" aria-labelledby="consult-title" className="scroll-mt-24 bg-ivory px-gutter pb-section md:px-gutter-lg md:pb-section-lg">
+      <Reveal className="mx-auto grid max-w-content overflow-hidden rounded-card bg-charcoal text-ivory lg:grid-cols-2">
         <div className="flex flex-col p-8 py-14 sm:p-12 md:p-16 lg:p-20">
           <p className="eyebrow flex items-center gap-3 text-oat">
             <span aria-hidden className="h-px w-8 bg-current opacity-60" />
@@ -24,13 +24,13 @@ export function ConsultationCTA() {
           <h2 id="consult-title" className="mt-5 font-display text-display-lg text-ivory">
             Talk it through with <em className="text-oat">a designer.</em>
           </h2>
-          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ivory/70">
+          <p className="mt-6 max-w-md text-lead leading-relaxed text-ivory/70">
             Bring a floor plan, a few photos or just a feeling. We&rsquo;ll shape the room with you, then build it
             together in the studio — down to the last cushion.
           </p>
           <ul className="mt-8 space-y-3">
             {details.map(({ Icon, text }) => (
-              <li key={text} className="flex items-center gap-3 text-[15px] text-ivory/85">
+              <li key={text} className="flex items-center gap-3 text-body text-ivory/85">
                 <Icon aria-hidden strokeWidth={1.4} className="size-[18px] text-oat" />
                 {text}
               </li>
@@ -52,9 +52,9 @@ export function ConsultationCTA() {
           </div>
         </div>
 
-        <div className="m-1.5 rounded-[2px] bg-ivory p-5 text-ink sm:m-2 sm:p-10 lg:m-3 lg:p-12">
+        <div className="m-1.5 rounded-field bg-ivory p-5 text-ink sm:m-2 sm:p-10 lg:m-3 lg:p-12">
           <h3 className="font-display text-display-sm text-ink">Book a free consultation</h3>
-          <p className="mt-2 mb-8 text-[14px] text-stone">All fields are required unless marked optional.</p>
+          <p className="mt-2 mb-8 text-body-sm text-stone">All fields are required unless marked optional.</p>
           <HomeConsultationForm />
         </div>
       </Reveal>

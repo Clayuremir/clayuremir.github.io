@@ -22,7 +22,7 @@ export function PageIntro({ eyebrow, title, description, children }: PageIntroPr
         </h1>
         {description && (
           <p
-            className="mt-8 max-w-xl animate-settle text-[17px] leading-relaxed text-stone md:text-lg"
+            className="mt-8 max-w-xl animate-settle text-lead leading-relaxed text-stone md:text-lg"
             style={{ animationDelay: "180ms" }}
           >
             {description}

@@ -23,6 +23,7 @@ A premium interior design platform: explore rooms in real-time 3D, customise fur
 
 ### The site
 
+- **Homepage**: a live 3D hero room, then **How it works** as a scroll story. While you scroll, the section stays pinned and a 3D living room fits itself out step by step: the moving boxes go, an oak floor is laid over the concrete, the walls are painted, eight catalogue pieces drop in one by one (the estimate counts up as each lands), and the lamps come on for the evening. Scrolling back plays it in reverse. Then the collection, portfolio, before/after, client stories (marked as samples) with **Write a review**, and the consultation form.
 - **Furniture** (`/furniture`): 23 pieces with search, category tabs, room / material / price filters and sorting; filters live in the URL (`/furniture?room=bedroom&material=wood`).
 - **Product pages** (`/furniture/<id>`): an interactive 3D preview (drag to turn, zoom, finish changes shown live), dimensions in cm and inches, materials, the rooms it suits, the starting layouts that include it, and **Add to my design** — the piece lands in your studio room in the chosen finish (one undo removes it).
 - **Rooms** (`/rooms`): living room, bedroom, kitchen and home office, each with two furnished starting layouts rendered by the studio engine, their estimates, and **Customize in 3D**.
@@ -49,7 +50,9 @@ Catalogue thumbnails are rendered from the 3D models: open `/dev/product/<modelI
 
 ## Performance & quality
 
-- **3D on engagement**: the homepage hero and product viewers paint a still render first (same framing) and start three.js when you move, touch, type or reach for the viewer — the hero also after a few idle seconds — so loading and the first scroll stay smooth.
+- **3D on engagement**: the homepage hero and product viewers paint a still render first (same framing) and start three.js when you move, touch, type or reach for the viewer — the hero also after a few idle seconds — so loading and the first scroll stay smooth. The scroll-story room loads about a screen before you reach it and draws a frame only when the scroll moves.
+- **When 3D can't run**: with no WebGL the hero and the scroll story show the studio's own renders instead (the story cross-fades from the empty room to the finished one as you scroll), and the steps and estimate work the same. With reduced motion, the camera stays still and pieces appear in place instead of dropping.
+- **Design tokens**: every colour, text size and layout measure comes from a named token in `src/app/globals.css` (palette, status colours, a display/title/interface type scale, page width, gutters, header height, section spacing), not raw values in the components.
 - **Lean startup bundles**: GSAP, Motion and Zod load on demand; adaptive resolution keeps 3D smooth on weaker GPUs.
 - **Accessibility**: WCAG 2.1 AA colour contrast, landmarks and heading order (axe-core: 0 violations on every marketing page), keyboard access throughout (skip link, native dialogs, studio pieces selectable from the sidebar), reduced-motion support.
 - **SEO**: per-page metadata, `sitemap.xml`, `robots.txt`, canonical product URLs, schema.org structured data.
@@ -58,7 +61,7 @@ Lighthouse results and how they were measured are in the [Phase 8 log](docs/ARCH
 
 ## Stack
 
-Next.js 16 (App Router, Turbopack, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · three.js + React Three Fiber + drei · GSAP ScrollTrigger + Lenis · Motion · lucide-react.
+Next.js 16 (App Router, Turbopack, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · three.js + React Three Fiber + drei · GSAP ScrollTrigger + Lenis · Motion · lucide-react · [Magic UI](https://magicui.design) Number Ticker (the scroll story's estimate; MIT, in `src/components/magicui`).
 Zustand (studio state + history) · Zod (validation) · React Hook Form. No database or accounts: designs autosave in the browser and travel as design files; requests go by email.
 
 ## Getting started
@@ -102,7 +105,7 @@ Fonts are self-hosted (`src/app/fonts`, SIL Open Font License), so the build nev
   - The sofa fabric and the day/evening lighting are real scene controls, eased in the render loop with no React re-renders.
   - Product hotspots are projected from 3D onto normal DOM elements, so they keep router context and stay accessible.
   - It renders on demand only (`frameloop="demand"`), pauses off-screen, loads three.js after the page is idle, and falls back to a still poster when WebGL isn't available.
-- **Homepage**: navigation with mobile menu, hero, room categories, how it works (scroll-drawn progress), featured furniture carousel, portfolio, before/after slider, testimonials, consultation CTA, footer.
+- **Homepage**: navigation with mobile menu, hero, room categories, how it works (now the scroll-built 3D room), featured furniture carousel, portfolio, before/after slider, testimonials, consultation CTA, footer.
 - **Design system** tokens in `src/app/globals.css` (colours, type scale, easing, shadows).
 
 ## Rendered stills
@@ -115,4 +118,4 @@ The hero poster, the before/after pair and the OG image come from the 3D engine 
 
 ## Demo content
 
-The brand, address, phone, email, testimonials, project titles and prices are illustrative demo data in `src/lib/data/`. Photography is from Unsplash (served via `next/image`); replace with real project imagery before commercial use.
+The brand, address, phone, email, testimonials (shown as samples on the site), project titles and prices are illustrative demo data in `src/lib/data/`. Photography is from Unsplash (served via `next/image`); replace with real project imagery before commercial use.

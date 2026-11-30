@@ -46,8 +46,8 @@ export function MobileSheet({ children }: { children: ReactNode }) {
       >
         <span aria-hidden className="absolute left-1/2 top-2 h-1 w-10 -translate-x-1/2 rounded-full bg-oat" />
         <span className="min-w-0">
-          <span className="eyebrow block text-[10px] text-stone">{label}</span>
-          <span className="mt-0.5 block truncate text-[14px] font-semibold tabular-nums text-ink">{summary}</span>
+          <span className="eyebrow block text-tiny text-stone">{label}</span>
+          <span className="mt-0.5 block truncate text-body-sm font-semibold tabular-nums text-ink">{summary}</span>
         </span>
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sand">
           <ChevronUp

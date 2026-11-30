@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils/cn";
 export function ProductCard({ item, sizes, className }: { item: FurnitureItem; sizes: string; className?: string }) {
   return (
     <article className={cn("group relative", className)}>
-      <div className="relative aspect-square overflow-hidden rounded-card bg-[#f0eae1]">
+      <div className="relative aspect-square overflow-hidden rounded-card bg-photo">
         <Image
           src={productRender(item.modelId)}
           alt=""
@@ -29,23 +29,23 @@ export function ProductCard({ item, sizes, className }: { item: FurnitureItem; s
             className="object-cover opacity-0 transition-opacity duration-700 ease-luxe group-hover:opacity-100"
           />
         )}
-        <span className="eyebrow absolute left-3 top-3 rounded-full bg-ivory/85 px-2.5 py-1 text-[9.5px] text-ink backdrop-blur-sm">
+        <span className="eyebrow absolute left-3 top-3 rounded-full bg-ivory/85 px-2.5 py-1 text-micro text-ink backdrop-blur-sm">
           {categoryLabel(item.category)}
         </span>
       </div>
       <div className="mt-4 sm:flex sm:items-start sm:justify-between sm:gap-3">
         <div className="min-w-0">
-          <h3 className="font-display text-[19px] leading-tight text-ink sm:text-[22px]">
+          <h3 className="font-display text-title-xs leading-tight text-ink sm:text-title-sm">
             {/* The whole card is the link (stretched), so the heading carries its name. */}
             <Link href={productHref(item.id)} className="after:absolute after:inset-0 focus-visible:outline-none">
               {item.name}
             </Link>
           </h3>
-          <p className="mt-1 text-[12.5px] tabular-nums text-stone">
+          <p className="mt-1 text-note tabular-nums text-stone">
             {item.dimensions.w} × {item.dimensions.d} × {item.dimensions.h} cm
           </p>
         </div>
-        <p className="mt-1.5 shrink-0 text-[14px] font-semibold tabular-nums text-ink sm:mt-0 sm:pt-1">{formatPrice(item.price)}</p>
+        <p className="mt-1.5 shrink-0 text-body-sm font-semibold tabular-nums text-ink sm:mt-0 sm:pt-1">{formatPrice(item.price)}</p>
       </div>
       <div className="mt-3 flex items-center gap-1.5" aria-label={`${item.colors.length} ${item.colors.length === 1 ? "finish" : "finishes"}`}>
         {item.colors.map((color) => (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { concreteTexture, oakPlanksTexture, plasterTexture, tiled, windowViewTexture } from "../materials/textures";
@@ -26,14 +26,43 @@ export const ROOM = {
 
 export type RoomFinish = "styled" | "bare";
 
+/**
+ * Fit-out progress for a room that changes as you watch: 0 is the bare shell,
+ * 1 the finished room. Read every frame, so it can be driven by scroll.
+ */
+export interface RoomBuild {
+  readonly value: number;
+}
+
 const W = ROOM.xMax - ROOM.xMin;
 const D = ROOM.zFront - ROOM.zBack;
 const CX = (ROOM.xMin + ROOM.xMax) / 2;
 const CZ = (ROOM.zBack + ROOM.zFront) / 2;
 
-export function RoomShell({ finish = "styled" }: { finish?: RoomFinish }) {
+/** Bare-room colours, used as the starting point while a room is being built. */
+const BARE = {
+  // Multiplies the finished plaster (#efe8dd) down to the bare grey (#d8d6d1); sRGB ratios, converted.
+  wallTint: new THREE.Color().setRGB(0.904, 0.922, 0.946, THREE.SRGBColorSpace),
+  ceiling: new THREE.Color("#dddcd8"),
+  ceilingGlow: new THREE.Color("#c9c8c4"),
+  trim: new THREE.Color("#cfccc6"),
+};
+const FINISHED = {
+  wallTint: new THREE.Color(1, 1, 1),
+  ceiling: new THREE.Color("#f4f0e9"),
+  ceilingGlow: new THREE.Color("#efe6d9"),
+  trim: new THREE.Color("#f3eee6"),
+};
+
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+
+export function RoomShell({ finish = "styled", build }: { finish?: RoomFinish; build?: RoomBuild }) {
   const mood = useMood();
-  const bare = finish === "bare";
+  // A room being built uses the finished materials, tinted back to bare until it gets there.
+  const bare = finish === "bare" && !build;
+  const curtains = useRef<THREE.Group>(null);
+  const bulb = useRef<THREE.Group>(null);
 
   const floor = useDisposable(
     () =>
@@ -75,6 +104,16 @@ export function RoomShell({ finish = "styled" }: { finish?: RoomFinish }) {
     view.color.lerpColors(dayView, duskView, t);
     // The fake floor bounce fades out with the daylight.
     ceiling.emissiveIntensity = 0.42 * (1 - t) + 0.03 * t;
+
+    if (!build) return;
+    // The walls take their paint in the second half of the fit-out.
+    const paint = smooth(clamp01((build.value - 0.35) / 0.65));
+    wall.color.lerpColors(BARE.wallTint, FINISHED.wallTint, paint);
+    ceiling.color.lerpColors(BARE.ceiling, FINISHED.ceiling, paint);
+    ceiling.emissive.lerpColors(BARE.ceilingGlow, FINISHED.ceilingGlow, paint);
+    trim.color.lerpColors(BARE.trim, FINISHED.trim, paint);
+    if (curtains.current) curtains.current.visible = build.value > 0.85;
+    if (bulb.current) bulb.current.visible = build.value < 0.5;
   });
 
   const { z0, z1, y0, y1 } = ROOM.window;
@@ -85,9 +124,13 @@ export function RoomShell({ finish = "styled" }: { finish?: RoomFinish }) {
   return (
     <group>
       {/* Floor */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[CX, 0, CZ]} material={floor} receiveShadow>
-        <planeGeometry args={[W, D]} />
-      </mesh>
+      {build ? (
+        <LaidFloor build={build} oak={floor} />
+      ) : (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[CX, 0, CZ]} material={floor} receiveShadow>
+          <planeGeometry args={[W, D]} />
+        </mesh>
+      )}
 
       {/* Ceiling */}
       <mesh position={[CX, H + T / 2, CZ]} material={ceiling} receiveShadow>
@@ -139,9 +182,62 @@ export function RoomShell({ finish = "styled" }: { finish?: RoomFinish }) {
         <boxGeometry args={[0.016, 0.09, D]} />
       </mesh>
 
-      {!bare && <Curtains />}
-      {bare && <BareBulb />}
+      {build ? (
+        <>
+          <group ref={curtains} visible={false}>
+            <Curtains />
+          </group>
+          <group ref={bulb}>
+            <BareBulb />
+          </group>
+        </>
+      ) : (
+        <>
+          {!bare && <Curtains />}
+          {bare && <BareBulb />}
+        </>
+      )}
     </group>
+  );
+}
+
+/**
+ * The oak floor going down over the concrete, plank rows advancing from the
+ * back wall towards the viewer. Two clipping planes share the edge, so the
+ * floors never overlap (no z-fighting) and the plank texture never stretches.
+ * Needs `gl.localClippingEnabled`.
+ */
+function LaidFloor({ build, oak }: { build: RoomBuild; oak: THREE.MeshStandardMaterial }) {
+  const concrete = useDisposable(
+    () => new THREE.MeshStandardMaterial({ map: tiled(concreteTexture(), W / 2.2, D / 2.2), roughness: 0.85 }),
+    [],
+  );
+  // Oak keeps z ≤ edge, concrete keeps z ≥ edge.
+  const planes = useMemo(() => ({ oak: new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), concrete: new THREE.Plane(new THREE.Vector3(0, 0, 1), 0) }), []);
+  useEffect(() => {
+    oak.clippingPlanes = [planes.oak];
+    concrete.clippingPlanes = [planes.concrete];
+    return () => {
+      oak.clippingPlanes = null;
+    };
+  }, [oak, concrete, planes]);
+
+  useFrame(() => {
+    const laid = smooth(clamp01(build.value / 0.7));
+    const edge = ROOM.zBack + D * laid;
+    planes.oak.constant = edge;
+    planes.concrete.constant = -edge;
+  });
+
+  return (
+    <>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[CX, 0, CZ]} material={concrete} receiveShadow>
+        <planeGeometry args={[W, D]} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[CX, 0, CZ]} material={oak} receiveShadow>
+        <planeGeometry args={[W, D]} />
+      </mesh>
+    </>
   );
 }
 

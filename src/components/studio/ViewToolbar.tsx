@@ -41,7 +41,7 @@ export function ViewToolbar({ className }: { className?: string }) {
             aria-label={label}
             title={`${label} (${shortcut})`}
             className={cn(
-              "flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-2.5 text-[12.5px] font-semibold transition-colors duration-300 xl:px-3.5",
+              "flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-2.5 text-note font-semibold transition-colors duration-300 xl:px-3.5",
               active ? "bg-ink text-ivory" : "text-ink/75 hover:bg-sand hover:text-ink",
             )}
           >

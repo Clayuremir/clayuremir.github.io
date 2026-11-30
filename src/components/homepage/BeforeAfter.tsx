@@ -21,7 +21,7 @@ const total = placed.reduce((sum, item) => sum + item.price, 0);
 
 export function BeforeAfter() {
   return (
-    <section aria-labelledby="transform-title" className="bg-linen py-24 md:py-36">
+    <section aria-labelledby="transform-title" className="bg-linen py-section md:py-section-lg">
       {/* Phones: heading → slider → list. Desktop: heading and list on the left, slider spanning both rows. */}
       <Container className="grid gap-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-10">
         <Reveal className="lg:col-span-4">
@@ -47,7 +47,7 @@ export function BeforeAfter() {
         <div className="lg:col-span-4">
           <Reveal>
             <p className="eyebrow text-stone">What went in</p>
-            <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10 text-[14px]">
+            <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10 text-body-sm">
               {placed.map((item) => (
                 <li key={item.id} className="flex items-baseline justify-between gap-4 py-2.5">
                   <span className="text-ink">{item.name}</span>
@@ -55,7 +55,7 @@ export function BeforeAfter() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 flex items-baseline justify-between text-[15px]">
+            <p className="mt-4 flex items-baseline justify-between text-body">
               <span className="font-semibold text-ink">Furniture &amp; decor</span>
               <span className="font-display text-3xl tabular-nums text-ink">{formatPrice(total)}</span>
             </p>

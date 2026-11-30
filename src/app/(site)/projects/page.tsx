@@ -23,13 +23,13 @@ export default function ProjectsPage() {
         description="A portfolio of homes that started as designs in the studio — and a look at how a room changes, rendered by the same engine you design with."
       />
 
-      <section aria-labelledby="portfolio" className="bg-ivory py-16 md:py-24">
+      <section aria-labelledby="portfolio" className="bg-ivory py-band md:py-band-lg">
         <Container>
           <h2 id="portfolio" className="sr-only">
             Portfolio
           </h2>
           <ProjectsGallery />
-          <p className="mt-16 text-[12.5px] text-stone">Portfolio entries are illustrative demo projects; photography from Unsplash.</p>
+          <p className="mt-16 text-note text-stone">Portfolio entries are illustrative demo projects; photography from Unsplash.</p>
         </Container>
       </section>
 
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
           <h2 id="transformations" className="mt-4 max-w-3xl font-display text-display-md">
             Same room, same camera. <em className="text-oat">One studio session apart.</em>
           </h2>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ivory/70">
+          <p className="mt-4 max-w-2xl text-body leading-relaxed text-ivory/70">
             Both images of each pair are rendered by DreamRoom: the room empty, then furnished from the catalogue with its finishes and
             lighting. Drag the handle to compare — every figure comes from live catalogue prices.
           </p>

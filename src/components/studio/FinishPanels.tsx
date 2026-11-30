@@ -105,10 +105,10 @@ export function WallsPanel() {
                     className={cn("size-11 shrink-0 ring-1", selected ? "ring-ink" : "ring-ink/10")}
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[13.5px] font-semibold text-ink">{option.name}</span>
-                    <span className="block truncate text-[11.5px] text-stone">{option.description}</span>
+                    <span className="block text-ui font-semibold text-ink">{option.name}</span>
+                    <span className="block truncate text-caption text-stone">{option.description}</span>
                   </span>
-                  <span className="shrink-0 text-[11.5px] tabular-nums text-stone">${option.pricePerSqm}/m²</span>
+                  <span className="shrink-0 text-caption tabular-nums text-stone">${option.pricePerSqm}/m²</span>
                 </button>
               </li>
             );
@@ -146,7 +146,7 @@ export function WallsPanel() {
             );
           })}
         </div>
-        <p className="mt-5 flex items-baseline justify-between border-t border-line pt-4 text-[13px]">
+        <p className="mt-5 flex items-baseline justify-between border-t border-line pt-4 text-ui">
           <span className="text-stone">
             {area.toFixed(1)} m² {wallTarget === "all" ? "of wall" : `· ${wallTarget} wall`}
           </span>
@@ -187,16 +187,16 @@ export function FloorPanel() {
                     selected ? "ring-ink" : "ring-transparent group-hover:ring-oat",
                   )}
                 />
-                <span className="eyebrow mt-2 block text-[9.5px] text-oak">{option.family}</span>
-                <span className="mt-0.5 block text-[13px] font-semibold leading-snug text-ink">{option.name}</span>
-                <span className="block text-[11.5px] tabular-nums text-stone">${option.pricePerSqm} / m²</span>
+                <span className="eyebrow mt-2 block text-micro text-oak">{option.family}</span>
+                <span className="mt-0.5 block text-ui font-semibold leading-snug text-ink">{option.name}</span>
+                <span className="block text-caption tabular-nums text-stone">${option.pricePerSqm} / m²</span>
               </button>
             </li>
           );
         })}
       </ul>
       <p className="mt-5 text-xs leading-relaxed text-stone">{spec.description}</p>
-      <p className="mt-3 flex items-baseline justify-between border-t border-line pt-4 text-[13px]">
+      <p className="mt-3 flex items-baseline justify-between border-t border-line pt-4 text-ui">
         <span className="text-stone">
           {area.toFixed(1)} m² × ${spec.pricePerSqm}
         </span>
@@ -235,8 +235,8 @@ export function LightingPanel() {
                 )}
               >
                 <Icon aria-hidden strokeWidth={1.5} className={cn("size-5", selected ? "text-oat" : "text-oak")} />
-                <span className="mt-3 block text-[13.5px] font-semibold">{preset.name}</span>
-                <span className={cn("mt-1 block text-[11.5px] leading-snug", selected ? "text-ivory/70" : "text-stone")}>
+                <span className="mt-3 block text-ui font-semibold">{preset.name}</span>
+                <span className={cn("mt-1 block text-caption leading-snug", selected ? "text-ivory/70" : "text-stone")}>
                   {preset.description}
                 </span>
               </button>

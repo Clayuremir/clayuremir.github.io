@@ -39,14 +39,14 @@ function RoomPanel() {
         <button
           type="button"
           onClick={() => useDialogStore.getState().setDialog("new")}
-          className="link-underline pb-0.5 text-[12px] font-semibold text-walnut"
+          className="link-underline pb-0.5 text-note font-semibold text-walnut"
         >
           Start from a template
         </button>
       }
     >
       <Segmented label="Room type" value={room.type} options={roomTypes} onChange={setRoomType} className="mb-2" />
-      <p className="mb-6 text-[11.5px] leading-relaxed text-stone">Names the room in quotes and suggests pieces that suit it.</p>
+      <p className="mb-6 text-caption leading-relaxed text-stone">Names the room in quotes and suggests pieces that suit it.</p>
       <div className="space-y-6">
         <RangeField label="Width" value={room.width} {...ROOM_LIMITS.width} onChange={(width) => setRoom({ width })} />
         <RangeField label="Depth" value={room.depth} {...ROOM_LIMITS.depth} onChange={(depth) => setRoom({ depth })} />
@@ -60,14 +60,14 @@ function RoomPanel() {
       </div>
       <dl className="mt-6 grid grid-cols-2 gap-3">
         <div className="rounded-card bg-linen px-4 py-3">
-          <dt className="text-[11px] text-stone">Floor area</dt>
+          <dt className="text-caption text-stone">Floor area</dt>
           <dd className="mt-1 font-display text-2xl tabular-nums leading-none">
             {roomArea(room).toFixed(1)}
             <span className="ml-1 font-sans text-xs text-stone">m²</span>
           </dd>
         </div>
         <div className="rounded-card bg-linen px-4 py-3">
-          <dt className="text-[11px] text-stone">Volume</dt>
+          <dt className="text-caption text-stone">Volume</dt>
           <dd className="mt-1 font-display text-2xl tabular-nums leading-none">
             {(roomArea(room) * room.height).toFixed(0)}
             <span className="ml-1 font-sans text-xs text-stone">m³</span>
@@ -86,7 +86,7 @@ function DisplayPanel() {
 
   return (
     <PanelSection title="Display">
-      <p className="mb-2 text-[13px] font-medium text-ink">Walls</p>
+      <p className="mb-2 text-ui font-medium text-ink">Walls</p>
       <Segmented label="Wall display" value={wallMode} options={wallModes} onChange={setWallMode} />
       <p className="mt-2 min-h-[2.5em] text-xs leading-relaxed text-stone">
         {wallModes.find((mode) => mode.value === wallMode)?.hint}
@@ -113,7 +113,7 @@ function ItemsPanel() {
   return (
     <PanelSection title="In this room" aside={<span className="text-xs tabular-nums text-stone">{layout.length} pieces</span>}>
       {layout.length === 0 ? (
-        <p className="text-[13px] leading-relaxed text-stone">The room is empty. Add a piece from the catalogue above.</p>
+        <p className="text-ui leading-relaxed text-stone">The room is empty. Add a piece from the catalogue above.</p>
       ) : (
         <ul className="-mx-2">
           {layout.map((item) => {
@@ -134,8 +134,8 @@ function ItemsPanel() {
                   onClick={() => select(item.uid)}
                   className="min-w-0 flex-1 px-2 py-2.5 text-left"
                 >
-                  <span className="block truncate text-[13.5px] font-medium text-ink">{product.name}</span>
-                  <span className="block text-[11.5px] tabular-nums text-stone">
+                  <span className="block truncate text-ui font-medium text-ink">{product.name}</span>
+                  <span className="block text-caption tabular-nums text-stone">
                     {formatPrice(product.price)} · {product.dimensions.w} × {product.dimensions.d} cm
                   </span>
                 </button>
@@ -189,7 +189,7 @@ export function StudioPanels() {
             aria-selected={panel === id}
             onClick={() => setPanel(id)}
             className={cn(
-              "relative flex flex-col items-center gap-1 px-1 pb-2.5 pt-2 text-[11px] font-semibold transition-colors",
+              "relative flex flex-col items-center gap-1 px-1 pb-2.5 pt-2 text-caption font-semibold transition-colors",
               panel === id ? "text-ink" : "text-stone hover:text-ink",
             )}
           >

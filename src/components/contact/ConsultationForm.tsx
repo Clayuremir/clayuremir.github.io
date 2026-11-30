@@ -67,9 +67,9 @@ export function ConsultationForm() {
   if (sent) {
     return (
       <div className="space-y-5" role="status">
-        <CheckCircle2 aria-hidden strokeWidth={1.3} className="size-10 text-[#4f6a46]" />
+        <CheckCircle2 aria-hidden strokeWidth={1.3} className="size-10 text-success" />
         <h2 className="font-display text-3xl leading-tight text-ink">Almost there.</h2>
-        <p className="text-[15px] leading-relaxed text-stone">
+        <p className="text-body leading-relaxed text-stone">
           Your email app should have opened with the request filled in — press send and we&rsquo;ll reply within one working day.
           Nothing opened? Write to{" "}
           <a href={`mailto:${site.email}`} className="link-underline pb-0.5 font-semibold text-ink">
@@ -111,13 +111,13 @@ export function ConsultationForm() {
       </div>
 
       <fieldset>
-        <legend className="mb-1.5 text-[13px] font-medium text-ink">How should we reach you?</legend>
+        <legend className="mb-1.5 text-ui font-medium text-ink">How should we reach you?</legend>
         <div className="grid grid-cols-3 gap-2">
           {CONTACT_METHODS.map((method) => (
             <label
               key={method.value}
               className={cn(
-                "flex h-11 cursor-pointer items-center justify-center rounded-[3px] border text-[13px] font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink/40",
+                "flex h-11 cursor-pointer items-center justify-center rounded-field border text-ui font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink/40",
                 preferred === method.value ? "border-ink bg-ink text-ivory" : "border-ink/15 text-ink hover:border-ink/50",
               )}
             >
@@ -143,7 +143,7 @@ export function ConsultationForm() {
         <Button type="submit" size="lg" disabled={isSubmitting}>
           {isSubmitting ? "Checking…" : "Book my consultation"}
         </Button>
-        <p className="text-[12.5px] leading-relaxed text-stone">Free, 30 minutes, no obligation.</p>
+        <p className="text-note leading-relaxed text-stone">Free, 30 minutes, no obligation.</p>
       </div>
     </form>
   );

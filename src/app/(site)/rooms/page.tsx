@@ -37,7 +37,7 @@ export default function RoomsPage() {
             <a
               key={room.id}
               href={`#${room.id}`}
-              className="inline-flex h-10 items-center rounded-full border border-ink/15 px-5 text-[13px] font-semibold text-ink transition-colors hover:border-ink"
+              className="inline-flex h-10 items-center rounded-full border border-ink/15 px-5 text-ui font-semibold text-ink transition-colors hover:border-ink"
             >
               {room.name}
             </a>
@@ -54,7 +54,7 @@ export default function RoomsPage() {
             key={room.id}
             id={room.id}
             aria-labelledby={`${room.id}-title`}
-            className={cn("scroll-mt-20 py-20 md:py-28", index % 2 ? "bg-linen" : "bg-ivory")}
+            className={cn("scroll-mt-20 py-block md:py-block-lg", index % 2 ? "bg-linen" : "bg-ivory")}
           >
             <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
               <Reveal className="lg:col-span-5">
@@ -64,23 +64,23 @@ export default function RoomsPage() {
                 <h2 id={`${room.id}-title`} className="mt-4 font-display text-display-lg text-ink">
                   {room.name}
                 </h2>
-                <p className="mt-5 max-w-md text-[16px] leading-relaxed text-stone">{room.description}</p>
+                <p className="mt-5 max-w-md text-lead leading-relaxed text-stone">{room.description}</p>
                 <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-card bg-sand">
                   <Image src={room.image} alt={`A ${room.name.toLowerCase()} for inspiration`} fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
                 </div>
                 <dl className="mt-6 grid grid-cols-2 gap-3">
                   <div className="rounded-card border border-line px-4 py-3">
-                    <dt className="text-[11px] text-stone">Typical full-room budget</dt>
-                    <dd className="mt-1 text-[15px] font-semibold tabular-nums text-ink">
+                    <dt className="text-caption text-stone">Typical full-room budget</dt>
+                    <dd className="mt-1 text-body font-semibold tabular-nums text-ink">
                       {formatPrice(room.typicalBudget[0])}–{formatPrice(room.typicalBudget[1])}
                     </dd>
                   </div>
                   <div className="rounded-card border border-line px-4 py-3">
-                    <dt className="text-[11px] text-stone">Pieces that suit it</dt>
-                    <dd className="mt-1 text-[15px] font-semibold tabular-nums text-ink">{pieces} in the collection</dd>
+                    <dt className="text-caption text-stone">Pieces that suit it</dt>
+                    <dd className="mt-1 text-body font-semibold tabular-nums text-ink">{pieces} in the collection</dd>
                   </div>
                 </dl>
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[14px] font-semibold">
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-body-sm font-semibold">
                   <Link href={`/furniture?room=${room.id}`} className="link-underline pb-0.5 text-ink">
                     Shop pieces for this room
                   </Link>
@@ -109,19 +109,19 @@ export default function RoomsPage() {
                               sizes="(min-width: 1024px) 54vw, 100vw"
                               className="object-cover transition-transform duration-[1400ms] ease-luxe group-hover:scale-[1.03]"
                             />
-                            <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[13px] font-semibold text-ivory shadow-soft transition-colors group-hover:bg-walnut">
+                            <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-ui font-semibold text-ivory shadow-soft transition-colors group-hover:bg-walnut">
                               Customize in 3D
                               <ArrowUpRight aria-hidden strokeWidth={1.6} className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                             </span>
                           </span>
                           <span className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                            <span className="font-display text-[30px] leading-tight text-ink">{template.name}</span>
-                            <span className="text-[14px] tabular-nums text-stone">
+                            <span className="font-display text-title-lg leading-tight text-ink">{template.name}</span>
+                            <span className="text-body-sm tabular-nums text-stone">
                               Estimate <span className="font-semibold text-ink">{formatPrice(budget.total)}</span>
                             </span>
                           </span>
-                          <span className="mt-2 block max-w-xl text-[15px] leading-relaxed text-stone">{template.summary}</span>
-                          <span className="mt-3 block text-[12.5px] tabular-nums text-stone">
+                          <span className="mt-2 block max-w-xl text-body leading-relaxed text-stone">{template.summary}</span>
+                          <span className="mt-3 block text-note tabular-nums text-stone">
                             {size.width.toFixed(1)} × {size.depth.toFixed(1)} m · {roomArea(size).toFixed(1)} m² · {budget.furniture.pieces} pieces
                           </span>
                         </Link>
@@ -140,7 +140,7 @@ export default function RoomsPage() {
           <div className="max-w-xl">
             <p className="eyebrow text-oat">Something else in mind?</p>
             <h2 className="mt-4 font-display text-display-md">A hallway, a nursery, a whole floor.</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-ivory/70">
+            <p className="mt-4 text-body leading-relaxed text-ivory/70">
               Tell us about the space and a designer will build a first layout for you to open in the studio.
             </p>
           </div>

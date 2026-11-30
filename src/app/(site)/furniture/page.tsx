@@ -33,7 +33,7 @@ export default function FurniturePage() {
           <div className="max-w-xl">
             <p className="eyebrow text-oat">Not sure it fits?</p>
             <h2 className="mt-4 font-display text-display-md">Try it in your room before you decide.</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-ivory/70">
+            <p className="mt-4 text-body leading-relaxed text-ivory/70">
               Set your room&rsquo;s size in the 3D studio, add pieces at their real dimensions and watch the estimate update as you go.
             </p>
           </div>
