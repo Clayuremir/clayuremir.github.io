@@ -27,7 +27,7 @@ A premium interior design platform: explore rooms in real-time 3D, customise fur
 - **Product pages** (`/furniture/<id>`): an interactive 3D preview (drag to turn, zoom, finish changes shown live), dimensions in cm and inches, materials, the rooms it suits, the starting layouts that include it, and **Add to my design** — the piece lands in your studio room in the chosen finish (one undo removes it).
 - **Rooms** (`/rooms`): living room, bedroom, kitchen and home office, each with two furnished starting layouts rendered by the studio engine, their estimates, and **Customize in 3D**.
 - **Projects** (`/projects`): portfolio filtered by room, plus before/after pairs rendered empty and furnished from the same camera, with what went in and what it costs.
-- **About** and **Contact** (consultation booking form).
+- **About** and **Contact** (consultation booking form — also on the homepage, with **Write a review** in Client stories).
 
 ### The 3D Studio (`/studio`)
 

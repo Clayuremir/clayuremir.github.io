@@ -1,9 +1,12 @@
 "use client";
 
 import { useState, type ComponentType } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import dynamic from "next/dynamic";
+import { ArrowLeft, ArrowRight, ArrowUpRight, PenLine } from "lucide-react";
+import { site } from "@/lib/data/site";
 import { testimonials } from "@/lib/data/testimonials";
 import type { Testimonial } from "@/types";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils/cn";
@@ -12,7 +15,17 @@ import { StoryContent } from "./TestimonialStory";
 
 type Animated = ComponentType<{ story: Testimonial }>;
 
+// The review form (and its validator) loads when someone heads for the button, not with the page.
+const loadReviewDialog = () => import("@/components/reviews/ReviewDialog");
+const ReviewDialog = dynamic(() => loadReviewDialog().then((module) => module.ReviewDialog), { ssr: false });
+
 export function Testimonials() {
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [reviewUsed, setReviewUsed] = useState(false);
+  const openReview = () => {
+    setReviewUsed(true);
+    setReviewOpen(true);
+  };
   const [index, setIndex] = useState(0);
   // Motion only loads once someone changes story; until it has arrived, stories switch as plain HTML.
   const [Animated, setAnimated] = useState<Animated | null>(null);
@@ -28,7 +41,33 @@ export function Testimonials() {
     <section aria-labelledby="stories-title" className="bg-ivory py-24 md:py-36">
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col justify-between gap-10 lg:col-span-4">
-          <SectionHeading eyebrow="Client stories" title={<span id="stories-title">Heard in the rooms we designed.</span>} />
+          <div>
+            <SectionHeading eyebrow="Client stories" title={<span id="stories-title">Heard in the rooms we designed.</span>} />
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={openReview}
+                onPointerEnter={() => void loadReviewDialog()}
+                onFocus={() => void loadReviewDialog()}
+              >
+                <PenLine aria-hidden strokeWidth={1.6} className="size-4" />
+                Write a review
+              </Button>
+              {site.reviewsUrl && (
+                <a
+                  href={site.reviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline inline-flex items-center gap-1.5 pb-0.5 text-[13px] font-semibold text-ink"
+                >
+                  Read all reviews
+                  <ArrowUpRight aria-hidden strokeWidth={1.6} className="size-4" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              )}
+            </div>
+          </div>
           <div className="flex items-center gap-5">
             <div className="flex gap-2">
               <button
@@ -89,6 +128,7 @@ export function Testimonials() {
           </div>
         </div>
       </Container>
+      {reviewUsed && <ReviewDialog open={reviewOpen} onClose={() => setReviewOpen(false)} />}
     </section>
   );
 }

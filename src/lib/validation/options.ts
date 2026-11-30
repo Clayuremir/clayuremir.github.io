@@ -21,3 +21,16 @@ export const CONTACT_METHODS = [
   { value: "phone", label: "Phone call" },
   { value: "video", label: "Video call" },
 ] as const;
+
+/** Star ratings for the review form, with the word shown beside the stars. */
+export const RATINGS = [
+  { value: "1", label: "Poor" },
+  { value: "2", label: "Fair" },
+  { value: "3", label: "Good" },
+  { value: "4", label: "Very good" },
+  { value: "5", label: "Excellent" },
+] as const;
+
+/** The label for a choice's value (falls back to the value itself). */
+export const labelOf = (list: readonly { value: string; label: string }[], value: string) =>
+  list.find((item) => item.value === value)?.label ?? value;

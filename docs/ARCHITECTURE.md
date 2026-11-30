@@ -409,3 +409,9 @@ The client doesn't want accounts, so everything that needed Supabase was taken o
 - **Base-path fixes**: the furniture and projects filters write their URL with `window.location.pathname` (which includes the base path) instead of `usePathname()` (which doesn't).
 - **Windows export bug** (Next 16.4.6): prefetch files are written as nested folders (`__next.(site)/rooms/__PAGE__.txt`) instead of the flat names the router requests (`__next.(site).rooms.__PAGE__.txt`). `scripts/build-pages.mjs` flattens them, so a Windows build matches the Linux one CI makes. It also writes `.nojekyll`, otherwise GitHub's Jekyll step drops `_next/`.
 - **Checked locally** with `npm run preview:pages` (serves `out/` the way GitHub Pages does): home, client-side navigation, furniture filters (reload included), product page + 3D viewer, Add to my design → studio, projects filter, trailing-slash redirect, the 404 page, fonts, and no failed requests.
+
+### 2026-11-30 — Booking on the homepage, reviews
+
+- **Consultation form on the homepage**: the closing section (`ConsultationCTA`, anchor `/#book`) now holds the booking form itself beside the pitch. `HomeConsultationForm` loads the form's code when the section is within ~1,200 px, so the homepage's first load is unchanged.
+- **Write a review** (Client stories): a dialog with a 1–5 star rating (radio buttons drawn as stars), name, email (never published), project, city and the review, plus consent to publish. Zod validates it (`reviewSchema`), then it opens the visitor's email app addressed to the studio — the same hand-off as quotes and consultations. The dialog loads on first hover/focus/click.
+- **Review site link**: set `site.reviewsUrl` (Google, Trustpilot…) and Client stories shows "Read all reviews ↗" next to the button; while it's `null` nothing is shown.

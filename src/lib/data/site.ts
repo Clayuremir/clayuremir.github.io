@@ -14,6 +14,11 @@ export const site = {
   phone: "+1 (555) 014-2290",
   address: ["Studio 4, 21 Linen Lane", "Copenhagen 1150, Denmark"],
   hours: "Mon–Sat · 9:00–18:00 CET",
+  /**
+   * The studio's public review page (Google, Trustpilot…). When set, Client
+   * stories links to it next to "Write a review"; when null, the link is left out.
+   */
+  reviewsUrl: null as string | null,
 } as const;
 
 export const primaryNav: NavLink[] = [

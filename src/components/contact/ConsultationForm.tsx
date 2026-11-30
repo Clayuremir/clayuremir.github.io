@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { FormAlert, Honeypot, SelectField, TextAreaField, TextField } from "@/components/ui/form";
 import { site } from "@/lib/data/site";
 import { openEmailDraft } from "@/lib/studio/summary";
-import { BUDGET_RANGES, CONTACT_METHODS, ROOM_TYPES } from "@/lib/validation/options";
+import { BUDGET_RANGES, CONTACT_METHODS, ROOM_TYPES, labelOf } from "@/lib/validation/options";
 import type { ConsultationForm as ConsultationValues } from "@/lib/validation/forms";
 import { cn } from "@/lib/utils/cn";
 
@@ -20,7 +20,6 @@ const lazyResolver: Resolver<ConsultationValues> = async (values, context, optio
   return zodResolver(consultationSchema)(values, context, options);
 };
 
-const labelOf = (list: readonly { value: string; label: string }[], value: string) => list.find((item) => item.value === value)?.label ?? value;
 
 /**
  * Book a free consultation. Validated in the browser (Zod), then written into

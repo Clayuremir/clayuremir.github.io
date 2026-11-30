@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { BUDGET_RANGES, CONTACT_METHODS, ROOM_TYPES } from "./options";
+import { BUDGET_RANGES, CONTACT_METHODS, RATINGS, ROOM_TYPES } from "./options";
 
 /**
- * Form schemas for the quotation request and the consultation form (React
+ * Form schemas for the quotation request, the consultation form and reviews (React
  * Hook Form + Zod): instant, friendly messages before anything is sent.
  */
 
@@ -45,3 +45,19 @@ export const consultationSchema = z.object({
 });
 export type ConsultationForm = z.infer<typeof consultationSchema>;
 
+
+export const reviewSchema = z.object({
+  rating: z.enum(RATINGS.map((r) => r.value) as [string, ...string[]], { message: "Choose a star rating" }),
+  name,
+  email,
+  project: z.enum(ROOM_TYPES.map((r) => r.value) as [string, ...string[]], { message: "Choose the room we worked on" }),
+  city: z.string().trim().max(80, "That's a little long").optional().or(z.literal("")),
+  review: z
+    .string()
+    .trim()
+    .min(20, "A sentence or two, please — at least 20 characters")
+    .max(1500, "Please keep it under 1,500 characters"),
+  consent: z.boolean().refine((value) => value, "Please confirm we may publish your review"),
+  website: z.string().max(0).optional().or(z.literal("")),
+});
+export type ReviewForm = z.infer<typeof reviewSchema>;

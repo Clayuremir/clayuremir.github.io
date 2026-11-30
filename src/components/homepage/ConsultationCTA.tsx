@@ -3,6 +3,7 @@ import { CalendarCheck, MapPin, NotebookPen } from "lucide-react";
 import { unsplash } from "@/lib/utils/images";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { HomeConsultationForm } from "./HomeConsultationForm";
 
 const details = [
   { Icon: CalendarCheck, text: "Free, 30 minutes, no obligation" },
@@ -10,11 +11,12 @@ const details = [
   { Icon: NotebookPen, text: "A written room plan within 48 hours" },
 ];
 
+/** Homepage close: the consultation pitch beside the booking form itself. */
 export function ConsultationCTA() {
   return (
-    <section aria-labelledby="consult-title" className="bg-ivory px-5 pb-24 md:px-10 md:pb-36">
+    <section id="book" aria-labelledby="consult-title" className="scroll-mt-24 bg-ivory px-5 pb-24 md:px-10 md:pb-36">
       <Reveal className="mx-auto grid max-w-[1320px] overflow-hidden rounded-card bg-charcoal text-ivory lg:grid-cols-2">
-        <div className="flex flex-col justify-center p-8 py-14 sm:p-12 md:p-16 lg:p-20">
+        <div className="flex flex-col p-8 py-14 sm:p-12 md:p-16 lg:p-20">
           <p className="eyebrow flex items-center gap-3 text-oat">
             <span aria-hidden className="h-px w-8 bg-current opacity-60" />
             Design consultation
@@ -34,23 +36,26 @@ export function ConsultationCTA() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button href="/contact" variant="light" size="lg" arrow>
-              Book a consultation
-            </Button>
+          <div className="mt-10">
             <Button href="/studio" variant="outline-light" size="lg">
-              Start designing
+              Or start designing in 3D
             </Button>
           </div>
+          <div className="relative mt-12 hidden min-h-[260px] flex-1 overflow-hidden rounded-card lg:block">
+            <Image
+              src={unsplash("1618221639244-c1a8502c0eb9")}
+              alt="A calm living room with a bay window, linen sofa and natural textures"
+              fill
+              sizes="(min-width: 1320px) 520px, 40vw"
+              className="object-cover"
+            />
+          </div>
         </div>
-        <div className="relative min-h-[320px] lg:min-h-[640px]">
-          <Image
-            src={unsplash("1618221639244-c1a8502c0eb9")}
-            alt="A calm living room with a bay window, linen sofa and natural textures"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
+
+        <div className="m-1.5 rounded-[2px] bg-ivory p-5 text-ink sm:m-2 sm:p-10 lg:m-3 lg:p-12">
+          <h3 className="font-display text-display-sm text-ink">Book a free consultation</h3>
+          <p className="mt-2 mb-8 text-[14px] text-stone">All fields are required unless marked optional.</p>
+          <HomeConsultationForm />
         </div>
       </Reveal>
     </section>
