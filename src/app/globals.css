@@ -445,6 +445,44 @@
     }
   }
 
+  /* Cursor parallax: PointerParallax.tsx writes --mx/--my (−1…1) on <html>; each layer drifts
+     up to its data-depth in px. CSS does the moving, so no element is touched by script
+     (nothing can collide with React hydrating it). Uses `translate`, so it combines with
+     any transform an element animates. */
+  [data-depth] {
+    translate: calc(var(--mx, 0) * var(--depth, 0) * 1px) calc(var(--my, 0) * var(--depth, 0) * 1px);
+  }
+  [data-depth="3"] {
+    --depth: 3;
+  }
+  [data-depth="6"] {
+    --depth: 6;
+  }
+  [data-depth="7"] {
+    --depth: 7;
+  }
+  [data-depth="8"] {
+    --depth: 8;
+  }
+  [data-depth="10"] {
+    --depth: 10;
+  }
+  [data-depth="12"] {
+    --depth: 12;
+  }
+  [data-depth="14"] {
+    --depth: 14;
+  }
+  [data-depth="16"] {
+    --depth: 16;
+  }
+  [data-depth="-16"] {
+    --depth: -16;
+  }
+  [data-depth="-22"] {
+    --depth: -22;
+  }
+
   /* Filter tabs and choice pills: raised at rest, lift on hover, pressed in when chosen. */
   .pill-3d {
     box-shadow:

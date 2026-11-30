@@ -12,11 +12,8 @@ import { HeroControls } from "./HeroControls";
 import { HERO_CONTROLS_SLOT } from "./constants";
 import { Hotspot } from "./Hotspot";
 
-// three.js and the scene only load in the browser, once the visitor engages or the page is idle.
+// three.js and the scene only load in the browser, once the visitor engages with the page.
 const HeroScene = dynamic(() => import("@/three/scenes/HeroScene"), { ssr: false });
-
-/** Without any interaction, start the 3D this long after load (then on the next idle moment). */
-const START_AFTER_MS = 3500;
 
 const sofa = getFurniture("sorrento-sofa");
 const SWATCHES = (sofa?.colors ?? []).slice(0, 4);
@@ -48,14 +45,14 @@ export function HeroStage({ poster }: { poster: ReactNode }) {
   const registry = useMemo<HotspotRegistry>(() => new Map(), []);
   const hotspots = useMemo(() => ({ anchors: ANCHORS, registry }), [registry]);
 
-  // The still render (identical framing) is the first paint. The 3D scene —
-  // three.js, procedural textures, shader compiles — starts when the visitor
-  // engages (pointer, touch, keyboard) or after a few idle seconds, so loading,
-  // reading and the first scroll never compete with it.
+  // The still render (identical framing) is the first paint, and stays until the
+  // visitor engages (pointer, touch, keyboard): only then does the 3D scene —
+  // three.js, procedural textures, shader compiles — start. There is no idle
+  // timer, so loading never competes with it and page-speed measurements stay
+  // steady (an auto-start after a few idle seconds sometimes landed inside them).
   useEffect(() => {
     let done = false;
     const events = ["pointermove", "pointerdown", "touchstart", "keydown"] as const;
-    let idleId = 0;
     const start = () => {
       if (done) return;
       done = true;
@@ -66,14 +63,8 @@ export function HeroStage({ poster }: { poster: ReactNode }) {
         slot: document.getElementById(HERO_CONTROLS_SLOT),
       });
     };
-    const timer = window.setTimeout(() => {
-      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(start, { timeout: 2000 });
-      else start();
-    }, START_AFTER_MS);
     events.forEach((type) => window.addEventListener(type, start, { passive: true }));
     function cleanup() {
-      window.clearTimeout(timer);
-      if (idleId) window.cancelIdleCallback(idleId);
       events.forEach((type) => window.removeEventListener(type, start));
     }
     return cleanup;

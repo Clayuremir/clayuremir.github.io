@@ -6,46 +6,42 @@ import { canTilt } from "@/components/ui/Tilt";
 /**
  * Page-wide cursor parallax: every element with `data-depth="N"` drifts up to
  * N px with the pointer (negative N drifts the other way), so headings,
- * eyebrows and decorative pieces sit at different depths. One listener for
- * the whole page; the drift eases toward the cursor and stops when it
- * settles. Uses the CSS `translate` property, so it combines with any
- * `transform` an element already animates. Pointer devices only, never with
- * reduced motion.
+ * eyebrows and decorative pieces sit at different depths. This only writes two
+ * CSS variables on <html> (--mx, --my, −1…1), eased toward the cursor and
+ * stopped once settled; the rules in globals.css move the layers. Touching
+ * only <html> means a pointer move during page load can never collide with
+ * React hydrating a section. Pointer devices only, never with reduced motion.
+ * Depth values need a matching `[data-depth="N"]` rule in globals.css.
  */
 export function PointerParallax() {
   useEffect(() => {
     if (!canTilt()) return;
+    const root = document.documentElement;
     let frame = 0;
     let targetX = 0;
     let targetY = 0;
     let x = 0;
     let y = 0;
-    let layers: HTMLElement[] = [];
 
     const tick = () => {
       x += (targetX - x) * 0.08;
       y += (targetY - y) * 0.08;
-      for (const el of layers) {
-        const depth = Number(el.dataset.depth) || 0;
-        el.style.translate = `${(x * depth).toFixed(2)}px ${(y * depth).toFixed(2)}px`;
-      }
+      root.style.setProperty("--mx", x.toFixed(4));
+      root.style.setProperty("--my", y.toFixed(4));
       const settled = Math.abs(targetX - x) + Math.abs(targetY - y) < 0.001;
       frame = settled ? 0 : requestAnimationFrame(tick);
     };
     const move = (event: PointerEvent) => {
       targetX = (event.clientX / window.innerWidth) * 2 - 1;
       targetY = (event.clientY / window.innerHeight) * 2 - 1;
-      if (!frame) {
-        // Pick up the current page's layers at the start of each burst of movement.
-        layers = Array.from(document.querySelectorAll<HTMLElement>("[data-depth]"));
-        frame = requestAnimationFrame(tick);
-      }
+      if (!frame) frame = requestAnimationFrame(tick);
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", move);
-      for (const el of document.querySelectorAll<HTMLElement>("[data-depth]")) el.style.removeProperty("translate");
+      root.style.removeProperty("--mx");
+      root.style.removeProperty("--my");
     };
   }, []);
 

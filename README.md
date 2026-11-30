@@ -63,7 +63,7 @@ Touch screens get the same depth without the cursor effects; reduced motion turn
 
 ## Performance & quality
 
-- **3D on engagement**: the homepage hero and product viewers paint a still render first (same framing) and start three.js when you move, touch, type or reach for the viewer — the hero also after a few idle seconds — so loading and the first scroll stay smooth. The scroll-story room loads about a screen before you reach it and draws a frame only when the scroll moves.
+- **3D on engagement**: the homepage hero and product viewers paint a still render first (same framing) and start three.js when you move, touch, type or reach for the viewer — so loading and the first scroll stay smooth. The scroll-story room loads about a screen before you reach it and draws a frame only when the scroll moves.
 - **When 3D can't run**: with no WebGL the hero and the scroll story show the studio's own renders instead (the story cross-fades from the empty room to the finished one as you scroll), and the steps and estimate work the same. With reduced motion, the camera stays still and pieces appear in place instead of dropping.
 - **Design tokens**: every colour, text size and layout measure comes from a named token in `src/app/globals.css` (palette, status colours, a display/title/interface type scale, page width, gutters, header height, section spacing), not raw values in the components.
 - **Lean startup bundles**: GSAP, Motion and Zod load on demand; adaptive resolution keeps 3D smooth on weaker GPUs.
@@ -117,7 +117,7 @@ Fonts are self-hosted (`src/app/fonts`, SIL Open Font License), so the build nev
 - **Live 3D hero.** A procedural living room (no model downloads): oak floor, limewash walls, steel-framed window with real sunlight through the opening, a Sorrento sofa, bouclé lounge chair, travertine table, floor lamp, olive tree, rug and framed art.
   - The sofa fabric and the day/evening lighting are real scene controls, eased in the render loop with no React re-renders.
   - Product hotspots are projected from 3D onto normal DOM elements, so they keep router context and stay accessible.
-  - It renders on demand only (`frameloop="demand"`), pauses off-screen, loads three.js after the page is idle, and falls back to a still poster when WebGL isn't available.
+  - It renders on demand only (`frameloop="demand"`), pauses off-screen, loads three.js once you move, touch or type, and falls back to a still poster when WebGL isn't available.
 - **Homepage**: navigation with mobile menu, hero, room categories, how it works (now the scroll-built 3D room), featured furniture carousel, portfolio, before/after slider, testimonials, consultation CTA, footer.
 - **Design system** tokens in `src/app/globals.css` (colours, type scale, easing, shadows).
 
